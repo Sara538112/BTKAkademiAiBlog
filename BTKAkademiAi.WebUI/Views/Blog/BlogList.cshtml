@@ -1,0 +1,57 @@
+@model List<ResultArticleDto>
+@{
+    ViewData["Title"] = "Blog Listesi";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<!--================= Back Wrapper Start Here =================-->
+<div class="back-wrapper">
+    <div class="back-breadcrumbs">
+        <div class="breadcrumbs-wrap">
+            <div class="breadcrumbs-inner">
+                <div class="container">
+                    <div class="breadcrumbs-text">
+                        <h1 class="breadcrumbs-title">Blog List</h1>
+                        <div class="back-nav">
+                            <ul>
+                                <li><a href="/Default/Index/">Home</a></li>
+                                <li>All Blogs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>                
+    </div>
+
+    <div class="back-category-style-grid pt-70 pb-70">
+        <div class="container">
+            <div class="row">
+                @foreach (var item in Model){
+
+                <div class="col-lg-4">
+                    <div class="image-areas">
+                        <a href="#"><img src="@item.CoverImageUrl" alt="image"></a>
+                    </div>
+                    <div class="back-btm-content"> 
+                        <a href="#" class="back-cates">Category : @item.CategoryName</a>                               
+                        <h3><a href="#">@item.Title</a></h3>
+                        <ul>
+                            <li class="back-author">by <a href="#">Full Name</a></li>
+                            <li class="back-date"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>@item.CreatedDate.ToString("dd MMM yyyy")</li>
+                        </ul>
+                        <p>@item.Content.Substring(0, Math.Min(70, item.Content.Length))...</p>
+                    </div> 
+                </div>
+                }
+            </div>
+            <!--================= Back Pagination Start Here =================-->
+            <ul class="back-pagination mt-30">
+                <li><a href="#">1</a></li>
+                <li><a href="#">2</a></li>
+                <li><a href="#">3</a></li>
+                <li class="back-next"><a href="#">Next<i class="arrow_carrot-right"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</div>        

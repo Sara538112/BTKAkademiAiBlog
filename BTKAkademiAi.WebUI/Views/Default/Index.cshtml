@@ -1,0 +1,100 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="zxx">
+     <head>
+        <!--================= Meta tag =================-->
+        <meta charset="utf-8">
+        <title>Technology | Neoton - Blog News & Magazine HTML Template</title>
+        <meta name="description" content="">
+        <!--================= Responsive Tag =================-->
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!--================= Favicon =================-->
+        <link rel="apple-touch-icon" href="assets/images/fav.png">
+        <link rel="shortcut icon" type="image/x-icon" href="assets/images/fav.png">        
+        <!--================= Bootstrap V5 css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">        
+        <!--================= Fontawesome  css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/all.min.css">       
+        <!--================= Rounded  css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/rounded.css">
+        <!--================= Back Menus css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/back-menus.css">               
+        <!--================= Animate css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+        <!--================= Owl Carousel css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/owl.carousel.css">
+        <!--================= Magnific Popup css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/magnific-popup.css"> 
+        <!--================= Style css =================-->
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <!--================= Spacing css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/back-spacing.css">
+        <!--================= Responsive css =================-->
+        <link rel="stylesheet" type="text/css" href="assets/css/responsive.css">
+    </head>
+    
+    @await Component.InvokeAsync("_LayoutHeadComponentPartial")
+    <body> 
+    @await Component.InvokeAsync("_LayoutRightSideBarComponentPartial")
+           
+        <!--================= Header Section Start Here =================-->
+        <header id="back-header" class="back-header">
+            @await Component.InvokeAsync("_LayoutHeaderComponentPartial")
+
+            @await Component.InvokeAsync("_LayoutNavbarComponentPartial")
+        </header>
+        <!--================= Header Section End Here =================-->
+
+        <!--================= Back Wrapper Start Here =================-->
+        <div class="back-wrapper">
+            <!--================= Back Hero Start Here =================-->
+            <div class="back-hero-area md-mt-40">
+                <div class="container">
+                    <div class="row">
+                    @await Component.InvokeAsync("_DefaultSliderComponentPartial")
+                        
+                    @await Component.InvokeAsync("_DefaultFeatureComponentPartial")
+                    </div>
+                    @await Component.InvokeAsync("_DefaultCategoriesByLastestComponentPartial")
+                </div>
+            </div>
+
+            @await Component.InvokeAsync("_DefaultTrendingSComponentPartial")
+
+            @await Component.InvokeAsync("_DefaultLatestPostComponentPartial")
+
+            <div class="back-add text-center"><div class="container"><img src="assets/images/add2.jpg" alt="add-image"></div></div>
+
+            @await Component.InvokeAsync("_SubFeatureComponentPartial")
+
+            @await Component.InvokeAsync("_DefaultTradingVideoComponentPartial")
+
+            @await Component.InvokeAsync("_SecoundFeatureComponentPartial")
+
+            @await Component.InvokeAsync("_DefaultFooterComponentPartial")
+        </div>        
+        <!--================= Back Wrapper End Here =================-->
+
+        <!--================= Footer Section Start Here =================-->
+        @await Component.InvokeAsync("_LayoutFooterComponentPartial")
+        <!--================= Scroll to Top Start =================-->
+        <div id="backscrollUp">
+            <span aria-hidden="true" class="fi-rr-arrow-small-up"></span>
+        </div> 
+        <!--================= Scroll to Top End =================-->
+
+        <!--================= Jquery latest version =================-->
+    @await Component.InvokeAsync("_LayoutScriptsComponentPartial")
+    </body>
+
+     <!--================= Preloader Section Start Here =================-->        
+        <div id="back__preloader">
+            <div id="back__circle_loader"></div>
+            <div class="back__loader_logo"><img src="template/assets/images/preload.png" alt="Preload"></div>
+        </div>        
+    <!--================= Preloader Section End Here =================-->
+
+</html>

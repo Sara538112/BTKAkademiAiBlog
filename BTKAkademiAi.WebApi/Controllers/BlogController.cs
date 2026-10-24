@@ -1,0 +1,78 @@
+using Microsoft.EntityFrameworkCore;
+using BTKAkademiAi.WebApi.Data;
+using BTKAkademiAi.WebApi.Models;
+using BTKAkademiAi.WebApi.Dtos;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+
+namespace BTKAkademiAi.WebApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+
+    public class BlogController : ControllerBase{
+        private readonly BlogAiContext _context;
+        private readonly IMapper _mapper;
+
+        public BlogController(BlogAiContext context , IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+       [HttpGet]
+        public async Task<IActionResult> BlogList()
+        {
+            var values = await _context.Articles.Include(a => a.Category)
+                .ToListAsync();
+
+            var dto = _mapper.Map<List<ResultArticleDto>>(values);
+            return Ok(dto);
+        }
+        [HttpPost]
+        public IActionResult CreateBlog(CreateArticleDto blogDto){
+
+            blogDto.CreatedDate = DateTime.Now;
+            var blog = _mapper.Map<Article>(blogDto);
+            _context.Articles.Add(blog);
+            _context.SaveChanges();
+            return Ok(blog);
+        }
+        
+        [HttpDelete]
+        public IActionResult DeleteBlog(int id){
+            var blog = _context.Articles.Find(id);
+            if(blog == null){
+                return NotFound();
+            }
+            _context.Articles.Remove(blog);
+            _context.SaveChanges();
+            return NoContent();
+        }
+
+        [HttpGet("{id}")]
+        public IActionResult GetBlog(int id){
+            var blog = _context.Articles.Find(id);
+            return Ok(_mapper.Map<GetArticleDto>(blog));
+        }
+
+        [HttpPut]
+        public IActionResult UpdateBlog( UpdateArticleDto blogDto){
+            var blog = _mapper.Map<Article>(blogDto);
+            _context.Articles.Update(blog);
+            _context.SaveChanges();
+            return Ok(blog);
+        }
+
+        [HttpGet("GetSliderArticles")]
+        public async Task<IActionResult> GetSliderArticles()
+        {
+            var values = await _context.Articles.Include(a => a.Category).Where(a => a.IsSlider).ToListAsync();
+            return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
+    }
+
+}
