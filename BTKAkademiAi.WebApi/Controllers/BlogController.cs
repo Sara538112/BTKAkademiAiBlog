@@ -73,6 +73,18 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(_mapper.Map<List<ResultArticleDto>>(values));
         }
 
+        [HttpGet("GetRecentArticles")]
+        public async Task<IActionResult> GetRecentArticles(){
+            var values = await _context.Articles.Include(a => a.Category).OrderByDescending(a => a.CreatedDate).Take(3).ToListAsync();
+            return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
+        [HttpGet("GetAllRecentArticles")]
+        public async Task<IActionResult> GetAllRecentArticles(){
+            var values = await _context.Articles.Include(a => a.Category).OrderByDescending(a => a.CreatedDate).ToListAsync();
+            return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
     }
 
 }
