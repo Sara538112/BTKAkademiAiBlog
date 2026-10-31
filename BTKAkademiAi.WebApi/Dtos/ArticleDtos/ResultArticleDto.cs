@@ -11,5 +11,9 @@ namespace BTKAkademiAi.WebApi.Dtos
         public int CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
         public bool IsSlider { get; set; }
+
+        public string? AppUserName { get; set; }     
+        public string? AppUserSurname { get; set; }   
+        public string? AppUserImageUrl { get; set; } 
     }
 }

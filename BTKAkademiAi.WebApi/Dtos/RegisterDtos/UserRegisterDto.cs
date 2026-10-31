@@ -1,6 +1,6 @@
 namespace BTKAkademiAi.WebApi.Dtos.RegisterDtos
 {
-    public class UserRegisterDto : IdentityUser
+    public class UserRegisterDto 
     {
         public string Name { get; set; }
         public string Surname { get; set; }

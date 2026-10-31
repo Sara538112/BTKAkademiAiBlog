@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
+using Microsoft.AspNetCore.Identity;
+
 
 namespace BTKAkademiAi.WebApi.Controllers
 {
@@ -69,19 +72,19 @@ namespace BTKAkademiAi.WebApi.Controllers
         [HttpGet("GetSliderArticles")]
         public async Task<IActionResult> GetSliderArticles()
         {
-            var values = await _context.Articles.Include(a => a.Category).Where(a => a.IsSlider).ToListAsync();
+            var values = await _context.Articles.Include(a => a.Category).Where(a => a.IsSlider).Include(x => x.AppUser).ToListAsync();
             return Ok(_mapper.Map<List<ResultArticleDto>>(values));
         }
 
         [HttpGet("GetRecentArticles")]
         public async Task<IActionResult> GetRecentArticles(){
-            var values = await _context.Articles.Include(a => a.Category).OrderByDescending(a => a.CreatedDate).Take(3).ToListAsync();
+            var values = await _context.Articles.Include(a => a.Category).Include(x => x.AppUser).OrderByDescending(a => a.CreatedDate).Take(3).ToListAsync();
             return Ok(_mapper.Map<List<ResultArticleDto>>(values));
         }
 
         [HttpGet("GetAllRecentArticles")]
         public async Task<IActionResult> GetAllRecentArticles(){
-            var values = await _context.Articles.Include(a => a.Category).OrderByDescending(a => a.CreatedDate).ToListAsync();
+            var values = await _context.Articles.Include(a => a.Category).Include(x => x.AppUser).OrderByDescending(a => a.CreatedDate).ToListAsync();
             return Ok(_mapper.Map<List<ResultArticleDto>>(values));
         }
 

@@ -2,6 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using BTKAkademiAi.WebApi.Data;
 using BTKAkademiAi.WebApi.Mapping;
+using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
+using Microsoft.AspNetCore.Identity;
+using BTKAkademiAi.WebApi.Models;
 
     
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +16,10 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<GeneralMapping>());
+
+builder.Services.AddIdentity<AppUser, IdentityRole>()
+    .AddEntityFrameworkStores<BlogAiContext>()
+    .AddDefaultTokenProviders();
 
 builder.Services.AddDbContext<BlogAiContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

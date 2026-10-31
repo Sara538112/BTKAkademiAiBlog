@@ -13,6 +13,7 @@ public class _DefaultCategoriesByLastestComponentPartial : ViewComponent
 
     public async Task<IViewComponentResult> InvokeAsync()
     {
+        
         var client = _httpClientFactory.CreateClient();
             var responseMassage = await client.GetAsync("http://localhost:5035/api/Blog/GetAllRecentArticles/");
             if(responseMassage.IsSuccessStatusCode)

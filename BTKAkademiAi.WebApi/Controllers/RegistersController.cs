@@ -1,18 +1,21 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using BTKAkademiAi.WebApi.Models;
+using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 
 namespace BTKAkademi.WebApi.Controllers{
     [Route("api/[controller]")]
     [ApiController]
     public class RegistersController : ControllerBase
     {
-        private readonly UserManger<AppUser> _userManager;
+        private readonly UserManager<AppUser> _userManager;
 
         public RegistersController(UserManager<AppUser> userManager)
         {
             _userManager = userManager;
         }
 
+        [HttpPost]
         public async Task<IActionResult> CreateUser(UserRegisterDto userRegisterDto)
         {
             var user = new AppUser
@@ -20,7 +23,10 @@ namespace BTKAkademi.WebApi.Controllers{
                 UserName = userRegisterDto.UserName,
                 Email = userRegisterDto.Email,
                 Name = userRegisterDto.Name,
-                Surname = userRegisterDto.Surname
+                Surname = userRegisterDto.Surname,
+                Title = "Test",
+                Description = "Test",
+                ImageUrl = "Test"
             };
 
             var result = await _userManager.CreateAsync(user, userRegisterDto.Password);
