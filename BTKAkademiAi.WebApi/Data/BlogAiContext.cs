@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using BTKAkademiAi.WebApi.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace BTKAkademiAi.WebApi.Data
 {
-    public class BlogAiContext : DbContext
+    public class BlogAiContext : IdentityDbContext<AppUser>
     {
         public BlogAiContext(DbContextOptions<BlogAiContext> options) : base(options)
         {

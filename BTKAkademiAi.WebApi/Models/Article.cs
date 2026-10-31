@@ -11,5 +11,8 @@ namespace BTKAkademiAi.WebApi.Models{
         public Category Category {get; set;}
         public bool IsSlider {get; set;}
 
+        public string? AppUserId {get; set;}
+        public AppUser AppUser {get; set;}
+
     }
 }
