@@ -264,6 +264,12 @@ namespace BTKAkademiAi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TradingVideoId"));
 
+                    b.Property<string>("AppUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -280,6 +286,10 @@ namespace BTKAkademiAi.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TradingVideoId");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("TradingVideos");
                 });
@@ -434,6 +444,21 @@ namespace BTKAkademiAi.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("BTKAkademiAi.WebApi.Models.TradingVideo", b =>
+                {
+                    b.HasOne("BTKAkademiAi.WebApi.Models.AppUser", "AppUser")
+                        .WithMany("TradingVideos")
+                        .HasForeignKey("AppUserId");
+
+                    b.HasOne("BTKAkademiAi.WebApi.Models.Category", "Category")
+                        .WithMany("TradingVideos")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -488,11 +513,15 @@ namespace BTKAkademiAi.Migrations
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.AppUser", b =>
                 {
                     b.Navigation("Articles");
+
+                    b.Navigation("TradingVideos");
                 });
 
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Category", b =>
                 {
                     b.Navigation("Articles");
+
+                    b.Navigation("TradingVideos");
                 });
 #pragma warning restore 612, 618
         }

@@ -68,6 +68,31 @@ namespace BTKAkademiAi.WebApi.Controllers
             _context.SaveChanges();
             return Ok(blog);
         }
+        [HttpGet("GetRandomArticles")]
+        public async Task<IActionResult> GetRandomArticles(){
+            var values = await _context.Articles.Include(a => a.AppUser)
+                                                .Include(a => a.Category)
+                                                .GroupBy(a => a.CategoryId)
+                                                .Select( g => g.OrderBy( a=> Guid.NewGuid()).First())
+                                                .Take(3)
+                                                .ToListAsync();
+            return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
+        [HttpGet("GetRandomArticle")]
+        public async Task<IActionResult> GetRandomArticle()
+        {
+            var value = await _context.Articles
+                .Include(a => a.AppUser)
+                .Include(a => a.Category)
+                .OrderBy(a => Guid.NewGuid())
+                .FirstOrDefaultAsync();
+
+            if (value == null)
+                return NotFound();
+
+            return Ok(_mapper.Map<ResultArticleDto>(value));
+        }
 
         [HttpGet("GetSliderArticles")]
         public async Task<IActionResult> GetSliderArticles()
