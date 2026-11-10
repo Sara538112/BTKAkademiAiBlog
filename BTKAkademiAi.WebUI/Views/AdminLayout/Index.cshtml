@@ -1,0 +1,41 @@
+@{
+    Layout = null;
+}
+
+<!doctype html>
+<html lang="en" class="minimal-theme">
+
+@await Component.InvokeAsync("_AdminHeadComponentPartial")
+
+<body>
+  <div class="wrapper">
+        @await Component.InvokeAsync("_AdminHeaderComponentPartial")
+    
+        @await Component.InvokeAsync("_AdminSlidebarComponentPartial")
+  
+        @RenderBody()
+
+        <div class="overlay nav-toggle-icon"></div>
+
+        <!--Start Back To Top Button-->
+        <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+        
+       @await Component.InvokeAsync("_AdminSwitcherComponentPartial")
+
+  </div>
+
+
+  <!-- Bootstrap bundle JS -->
+  <script src="/admin/assets/js/bootstrap.bundle.min.js"></script>
+  <!--plugins-->
+  <script src="/admin/assets/js/jquery.min.js"></script>
+  <script src="/admin/assets/plugins/simplebar/js/simplebar.min.js"></script>
+  <script src="/admin/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+  <script src="/admin/assets/js/pace.min.js"></script>
+  <!--app-->
+  <script src="/admin/assets/js/app.js"></script>
+  
+
+</body>
+
+</html>

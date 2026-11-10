@@ -1,0 +1,99 @@
+using Microsoft.AspNetCore.Mvc;
+using BTKAkademiAi.WebUI.Dtos.CategoryDtos;
+using Newtonsoft.Json;
+using System.Linq;
+
+namespace BTKAkademiAi.WebUI.Controllers{
+    public class CategoryController : Controller
+    {
+
+        private readonly IHttpClientFactory _httpClientFactory;
+
+        public CategoryController(IHttpClientFactory httpClientFactory)
+        {
+            _httpClientFactory = httpClientFactory;
+        }
+        
+        public async Task<IActionResult> Category()
+        {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.GetAsync("http://localhost:5035/api/Categories");
+            if (response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                var categories = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(content);
+                return View(categories);
+            }
+            else
+            {
+                // Handle error response
+                return View(new List<ResultCategoryDto>());
+            }
+        }
+
+        [HttpGet]
+        public IActionResult CreateCategory()
+        {
+            return View(new CreateCategoryDto());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var jsonData = JsonConvert.SerializeObject(createCategoryDto);
+            StringContent stringContent = new StringContent(jsonData, System.Text.Encoding.UTF8, "application/json");
+            var response = await client.PostAsync("http://localhost:5035/api/Categories", stringContent);
+            if (response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Category");
+            }
+            return View(createCategoryDto);
+        }
+
+        [HttpGet]
+        public IActionResult GetCategory(int x)
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateCategory(int id)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.GetAsync("http://localhost:5035/api/Categories");
+            if (response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                var categories = JsonConvert.DeserializeObject<List<UpdateCategoryDto>>(content);
+                var category = categories?.Find(x => x.categoryId == id);
+                if (category != null)
+                {
+                    return View(category);
+                }
+            }
+            return RedirectToAction("Category");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var jsonData = JsonConvert.SerializeObject(updateCategoryDto);
+            StringContent stringContent = new StringContent(jsonData, System.Text.Encoding.UTF8, "application/json");
+            var response = await client.PutAsync($"http://localhost:5035/api/Categories?id={updateCategoryDto.categoryId}", stringContent);
+            if (response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Category");
+            }
+            return View(updateCategoryDto);
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            return RedirectToAction("Category");
+        }
+
+    }
+}
