@@ -28,7 +28,7 @@ namespace BTKAkademiAi.WebApi.Controllers
        [HttpGet]
         public async Task<IActionResult> BlogList()
         {
-            var values = await _context.Articles.Include(a => a.Category)
+            var values = await _context.Articles.Include(a => a.Category).Include(y => y.AppUser)
                 .ToListAsync();
 
             var dto = _mapper.Map<List<ResultArticleDto>>(values);

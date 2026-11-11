@@ -89,10 +89,18 @@ namespace BTKAkademiAi.WebUI.Controllers{
             return View(updateCategoryDto);
         }
 
-        [HttpDelete]
+        [HttpGet("Category/DeleteCategory/{id}")]
         public async Task<IActionResult> DeleteCategory(int id)
         {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.DeleteAsync($"http://localhost:5035/api/Categories?id={id}");
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "Kategori silinemedi. Bağlı videolar olabilir.";
+            }
+
             return RedirectToAction("Category");
+
         }
 
     }
