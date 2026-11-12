@@ -8,5 +8,6 @@ namespace BTKAkademiAi.WebApi.Dtos
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedDate { get; set; }
         public int CategoryId { get; set; }
+        public string? AppUserId { get; set; }
     }
 }

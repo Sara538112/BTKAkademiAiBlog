@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using BTKAkademiAi.WebApi.Models;
 using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 
@@ -13,6 +14,14 @@ namespace BTKAkademi.WebApi.Controllers{
         public RegistersController(UserManager<AppUser> userManager)
         {
             _userManager = userManager;
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetUsers()
+        {
+            var users = await _userManager.Users
+                .Select(u => new UserRegisterDto{ UserName = u.UserName,Name = u.Name, Surname = u.Surname })
+                .ToListAsync();
+            return Ok(users);
         }
 
         [HttpPost]

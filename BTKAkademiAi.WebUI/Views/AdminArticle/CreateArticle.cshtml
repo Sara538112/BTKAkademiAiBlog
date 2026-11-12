@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Create Article";
     Layout = "~/Views/AdminLayout/Index.cshtml";
+    var categories = (List<SelectListItem>)ViewBag.values;
 }
 
 <main class="page-content">
@@ -25,6 +26,10 @@
         <div class="d-flex align-items-center">
             <h5 class="mb-0">Create A New Article</h5>
         </div>
+        @if (ViewBag.Error != null)
+        {
+        <div class="alert alert-danger" style="white-space: pre-wrap;">@ViewBag.Error</div>
+        }
         <form class="row g-3" method="post" asp-action="CreateArticle">
             <div class="col-md-12">
                 <label for="inputName" class="form-label">Title</label>
@@ -44,16 +49,18 @@
             </div>
              <div class="col-md-12">
                 <label for="inputName" class="form-label">Article's Creation Date</label>
-                <input type="text" class="form-control" id="inputName" name="createdDate" value="@Model.CreatedDate.ToString("dd-MM-yyyy")">
+               <input type="date" class="form-control"
+                    name="CreatedDate"
+                    value="@(Model.CreatedDate == DateTime.MinValue
+                        ? DateTime.Today.ToString("yyyy-MM-dd")
+                        : Model.CreatedDate.ToString("yyyy-MM-dd"))">
             </div>
             <div class="col-md-12">
-                <label for="inputName" class="form-label">Category Id</label>
-                <input type="text" class="form-control" id="inputName" name="categoryId" value="@Model.CategoryId">
-            </div>
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Category Name</label>
-                <input type="text" class="form-control" id="inputName" name="categoryName" value="@Model.CategoryName">
-            </div>
+                <label for="inputName" class="form-label">Category</label>
+                <select asp-for="CategoryId" asp-items="categories" class="form-select">
+                    <option value="">Select category</option>
+                </select>
+           </div>
             <div class="col-md-12">
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" id="isSlider" name="IsSlider"
@@ -63,12 +70,10 @@
                 </div>
             </div>
             <div class="col-md-12">
-                <label for="inputName" class="form-label">Author Name</label>
-                <input type="text" class="form-control" id="inputName" name="appUserName" value="@Model.AppUserName">
-            </div>
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Author Surname</label>
-                <input type="text" class="form-control" id="inputName" name="appUserSurname" value="@Model.AppUserSurname">
+                <label asp-for="AppUserId" class="form-label">Author</label>
+                <select asp-for="AppUserId" asp-items="@((List<SelectListItem>)ViewBag.Authors)" class="form-select">
+                    <option value="">Select author</option>
+                </select>
             </div>
 
 

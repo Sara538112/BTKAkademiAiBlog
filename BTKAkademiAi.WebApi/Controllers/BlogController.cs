@@ -38,6 +38,10 @@ namespace BTKAkademiAi.WebApi.Controllers
         public IActionResult CreateBlog(CreateArticleDto blogDto){
 
             blogDto.CreatedDate = DateTime.Now;
+            
+            if (string.IsNullOrWhiteSpace(blogDto.AppUserId))
+            blogDto.AppUserId = null;
+            
             var blog = _mapper.Map<Article>(blogDto);
             _context.Articles.Add(blog);
             _context.SaveChanges();

@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using BTKAkademiAi.WebUI.Dtos;
 using BTKAkademiAi.WebUI.Dtos.ArticleDtos;
+using BTKAkademiAi.WebUI.Dtos.RegisterDtos;
+using BTKAkademiAi.WebUI.Dtos.CategoryDtos;
 using Newtonsoft.Json;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BTKAkademiAi.WebUI.Controllers
 {
@@ -31,8 +34,24 @@ namespace BTKAkademiAi.WebUI.Controllers
         }
 
         [HttpGet]
-        public IActionResult CreateArticle()
+        public async Task<IActionResult> CreateArticle()
         {
+            var client = _httpClientFactory.CreateClient();
+
+            var responseMassages = await client.GetAsync("http://localhost:5035/api/Categories");
+            var jsonData = await responseMassages.Content.ReadAsStringAsync();
+            var values = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(jsonData);
+            ViewBag.values = values
+                .Select(x => new SelectListItem(x.categoryName, x.categoryId.ToString()))
+                .ToList();
+
+            var authorResponse = await client.GetAsync("http://localhost:5035/api/Registers");
+            var authorJson = await authorResponse.Content.ReadAsStringAsync();
+            var authors = JsonConvert.DeserializeObject<List<UserRegisterDto>>(authorJson);
+            ViewBag.Authors = authors
+                .Select(x => new SelectListItem($"{x.Name} {x.Surname}", x.Id))
+                .ToList();
+
             return View(new CreateArticleDto());
         }
 
@@ -47,6 +66,24 @@ namespace BTKAkademiAi.WebUI.Controllers
             {
                 return RedirectToAction("ArticleList");
             }
+
+            ViewBag.Error = await response.Content.ReadAsStringAsync();
+
+            // GET'teki dropdown kodunun aynısı
+            var responseMassages = await client.GetAsync("http://localhost:5035/api/Categories");
+            var jsonCategories = await responseMassages.Content.ReadAsStringAsync();
+            var values = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(jsonCategories);
+            ViewBag.values = values
+                .Select(x => new SelectListItem(x.categoryName, x.categoryId.ToString()))
+                .ToList();
+
+            var authorResponse = await client.GetAsync("http://localhost:5035/api/Registers");
+            var authorJson = await authorResponse.Content.ReadAsStringAsync();
+            var authors = JsonConvert.DeserializeObject<List<UserRegisterDto>>(authorJson);
+            ViewBag.Authors = authors
+                .Select(x => new SelectListItem($"{x.Name} {x.Surname}", x.Id))
+                .ToList();
+
             return View(createArticleDto);
         }
 
