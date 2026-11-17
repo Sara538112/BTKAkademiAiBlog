@@ -5,8 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using BTKAkademiAi.WebApi.Dtos.UserDtos;
-using Newtonsoft.Json;
-
 
 namespace BTKAkademiAi.WebApi.Controllers
 {

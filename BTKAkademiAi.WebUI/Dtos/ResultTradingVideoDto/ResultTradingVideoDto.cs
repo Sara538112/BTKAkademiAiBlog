@@ -12,4 +12,4 @@ namespace BTKAkademiAi.WebUI.Dtos.ResultTradingVideoDto{
 
         public string CategoryName {get; set;}=string.Empty;
     }
-}
+} 

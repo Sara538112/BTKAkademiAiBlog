@@ -7,27 +7,27 @@ namespace BTKAkademiAi.WebUI.Controllers;
 
 public class UserController : Controller
 {
-     private readonly IHttpClientFactory _httpClientFactory;
+    private readonly IHttpClientFactory _httpClientFactory;
 
-        public UserController(IHttpClientFactory httpClientFactory)
+    public UserController(IHttpClientFactory httpClientFactory)
+    {
+        _httpClientFactory = httpClientFactory;
+    }
+    
+    public async Task<IActionResult> UserList()
+    {
+        var client = _httpClientFactory.CreateClient();
+        var response = await client.GetAsync("http://localhost:5035/api/User");
+        if (response.IsSuccessStatusCode)
         {
-            _httpClientFactory = httpClientFactory;
+            var content = await response.Content.ReadAsStringAsync();
+            var users = JsonConvert.DeserializeObject<List<ResultUserDto>>(content);
+            return View(users);
         }
-        
-        public async Task<IActionResult> UserList()
+        else
         {
-            var client = _httpClientFactory.CreateClient();
-            var response = await client.GetAsync("http://localhost:5035/api/User");
-            if (response.IsSuccessStatusCode)
-            {
-                var content = await response.Content.ReadAsStringAsync();
-                var users = JsonConvert.DeserializeObject<List<ResultUserDto>>(content);
-                return View(users);
-            }
-            else
-            {
-                // Handle error response
-                return View(new List<ResultUserDto>());
-            }
+            // Handle error response
+            return View(new List<ResultUserDto>());
         }
+    }
 }
