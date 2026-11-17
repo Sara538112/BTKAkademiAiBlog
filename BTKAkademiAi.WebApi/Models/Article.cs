@@ -14,5 +14,7 @@ namespace BTKAkademiAi.WebApi.Models{
         public string? AppUserId {get; set;}
         public AppUser AppUser {get; set;}
 
+        public List<Comment> Comments {get; set;}
+
     }
 }

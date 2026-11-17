@@ -190,6 +190,43 @@ namespace BTKAkademiAi.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Comment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AppUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("ArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CommentStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsConfirmed")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("ArticleId");
+
+                    b.ToTable("Comments");
+                });
+
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Contant", b =>
                 {
                     b.Property<int>("ContantId")
@@ -444,6 +481,19 @@ namespace BTKAkademiAi.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Comment", b =>
+                {
+                    b.HasOne("BTKAkademiAi.WebApi.Models.AppUser", "AppUser")
+                        .WithMany("Comments")
+                        .HasForeignKey("AppUserId");
+
+                    b.HasOne("BTKAkademiAi.WebApi.Models.Article", null)
+                        .WithMany("Comments")
+                        .HasForeignKey("ArticleId");
+
+                    b.Navigation("AppUser");
+                });
+
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.TradingVideo", b =>
                 {
                     b.HasOne("BTKAkademiAi.WebApi.Models.AppUser", "AppUser")
@@ -514,7 +564,14 @@ namespace BTKAkademiAi.Migrations
                 {
                     b.Navigation("Articles");
 
+                    b.Navigation("Comments");
+
                     b.Navigation("TradingVideos");
+                });
+
+            modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Article", b =>
+                {
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.Category", b =>

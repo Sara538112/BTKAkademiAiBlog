@@ -17,6 +17,7 @@ namespace BTKAkademiAi.WebApi.Data
         public DbSet<About> Abouts { get; set; }
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Contant> Contants { get; set; }
+        public DbSet<Comment> Comments { get; set; }
 
     }
 }

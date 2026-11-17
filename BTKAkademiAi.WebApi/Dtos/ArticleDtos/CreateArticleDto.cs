@@ -1,3 +1,4 @@
+using BTKAkademiAi.WebApi.Models;
 namespace BTKAkademiAi.WebApi.Dtos
 {
     public class CreateArticleDto
