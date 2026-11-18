@@ -2,7 +2,7 @@ namespace BTKAkademiAi.WebUI.Dtos.ArticleDtos
 {
     public class CreateArticleDto
     {
-         public string Title {get; set;} = string.Empty;
+        public string Title {get; set;} = string.Empty;
         public string CoverImageUrl {get; set;} = string.Empty;
         public string MainImageUrl {get; set;} = string.Empty;
         public string Content {get; set;} = string.Empty;

@@ -7,6 +7,9 @@ namespace BTKAkademiAi.WebApi.Models
         public string? AppUserId { get; set; }
         public AppUser AppUser { get; set; }
 
+        public int ArticleId { get; set; }
+        public Article Article { get; set; }
+
         public DateTime CreatedAt { get; set; }
         public string Content { get; set; }
 

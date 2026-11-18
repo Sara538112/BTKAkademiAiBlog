@@ -1,0 +1,18 @@
+namespace BTKAkademiAi.WebUI.Dtos.CommentDtos
+{
+    public class CreateCommentDto
+    {
+        public string? AppUserId { get; set; }
+        public string? AppUserName { get; set; }     
+        public string? AppUserSurname { get; set; }   
+        public string? AppUserImageUrl { get; set; } 
+
+        public int ArticleId { get; set; }
+
+        public DateTime CreatedAt { get; set; }
+        public string Content { get; set; }
+
+        public bool IsConfirmed { get; set; }
+        public string CommentStatus { get; set; }
+    }
+}

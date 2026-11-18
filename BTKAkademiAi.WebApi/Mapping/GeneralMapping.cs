@@ -3,6 +3,7 @@ using BTKAkademiAi.WebApi.Dtos;
 using BTKAkademiAi.WebApi.Models;
 using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 using BTKAkademiAi.WebApi.Dtos.TradingVideoDtos;
+using BTKAkademiAi.WebApi.Dtos.CommentDtos;
 namespace BTKAkademiAi.WebApi.Mapping
 {
     public class GeneralMapping : Profile
@@ -36,6 +37,11 @@ namespace BTKAkademiAi.WebApi.Mapping
             CreateMap<Article, CreateArticleDto>().ReverseMap();
             CreateMap<Article, UpdateArticleDto>().ReverseMap();
             CreateMap<Article, GetArticleDto>().ReverseMap();
+
+            CreateMap<Comment, ResultCommentDto>().ReverseMap();
+            CreateMap<Comment, CreateCommentDto>().ReverseMap();
+            CreateMap<Comment, GetCommentByIdDto>().ReverseMap();
+            CreateMap<Comment, UpdateCommentDto>().ReverseMap();
         }
     }
 }
