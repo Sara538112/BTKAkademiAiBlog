@@ -1,87 +1,521 @@
+
 @model CreateArticleDto
+
 @{
     ViewData["Title"] = "Create Article";
     Layout = "~/Views/AdminLayout/Index.cshtml";
+
     var categories = (List<SelectListItem>)ViewBag.values;
+    var authors = (List<SelectListItem>)ViewBag.Authors;
 }
 
-<main class="page-content">
-    <!--breadcrumb-->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-    <div class="breadcrumb-title pe-3">Article</div>
-    <div class="ps-3">
-        <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-0 p-0">
-            <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">Add New Article</li>
-        </ol>
-        </nav>
-    </div>
-    </div>
-    <!--end breadcrumb-->
+<style>
+    .article-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
 
-    <div class="card">
-        <div class="card-body">
-        <div class="d-flex align-items-center">
-            <h5 class="mb-0">Create A New Article</h5>
-        </div>
-        @if (ViewBag.Error != null)
-        {
-        <div class="alert alert-danger" style="white-space: pre-wrap;">@ViewBag.Error</div>
+    .article-header {
+        margin-bottom: 25px;
+    }
+
+    .article-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .article-header p {
+        color: #8490a5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .article-form-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+        margin-bottom: 20px;
+    }
+
+    .form-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .form-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        background: #edf2ff;
+        color: #4361ee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .form-heading h5 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #243047;
+        margin-bottom: 5px;
+    }
+
+    .form-heading p {
+        font-size: 12px;
+        color: #98a2b3;
+        margin: 0;
+    }
+
+    .article-form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475467;
+        margin-bottom: 9px;
+    }
+
+    .article-input-wrapper {
+        position: relative;
+    }
+
+    .article-input-wrapper > i {
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        color: #98a2b3;
+        font-size: 16px;
+    }
+
+    .article-input,
+    .article-select,
+    .article-textarea {
+        width: 100%;
+        border: 1px solid #e4e9f0;
+        border-radius: 10px;
+        padding: 12px 15px 12px 42px;
+        font-size: 13px;
+        color: #344054;
+        outline: none;
+        transition: .2s;
+        background-color: #fff;
+    }
+
+    .article-input,
+    .article-select {
+        height: 48px;
+    }
+
+    .article-textarea {
+        min-height: 160px;
+        resize: vertical;
+        line-height: 1.7;
+    }
+
+    .article-select {
+        appearance: auto;
+    }
+
+    .article-input:focus,
+    .article-select:focus,
+    .article-textarea:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .10);
+    }
+
+    .article-input::placeholder,
+    .article-textarea::placeholder {
+        color: #b0b8c5;
+    }
+
+    .form-hint {
+        font-size: 11px;
+        color: #98a2b3;
+        margin-top: 8px;
+    }
+
+    .article-error {
+        white-space: pre-wrap;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .slider-option {
+        background: #f8f9fc;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .slider-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .slider-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #fff6e5;
+        color: #e5a126;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .slider-info h6 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #344054;
+        margin-bottom: 4px;
+    }
+
+    .slider-info p {
+        font-size: 11px;
+        color: #98a2b3;
+        margin: 0;
+    }
+
+    .slider-option .form-check-input {
+        width: 42px;
+        height: 22px;
+        cursor: pointer;
+    }
+
+    .slider-option .form-check-input:checked {
+        background-color: #4361ee;
+        border-color: #4361ee;
+    }
+
+    .article-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .btn-create-article {
+        background: #4361ee;
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: .2s;
+    }
+
+    .btn-create-article:hover {
+        background: #304bd1;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(67, 97, 238, .2);
+    }
+
+    .btn-cancel {
+        background: #f4f5f8;
+        color: #667085;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-cancel:hover {
+        background: #e9ebf0;
+        color: #344054;
+    }
+
+    @@media(max-width: 576px) {
+        .article-form-card {
+            padding: 18px;
         }
-        <form class="row g-3" method="post" asp-action="CreateArticle">
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Title</label>
-                <input type="text" class="form-control" id="inputName" name="title" value="@Model.Title">
-            </div>
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Cover Image URL</label>
-                <input type="text" class="form-control" id="inputName" name="coverImageUrl" value="@Model.CoverImageUrl">
-            </div>
-             <div class="col-md-12">
-                <label for="inputName" class="form-label">Main Image URL</label>
-                <input type="text" class="form-control" id="inputName" name="mainImageUrl" value="@Model.MainImageUrl">
-            </div>
-             <div class="col-md-12">
-                <label for="inputName" class="form-label">Content</label>
-                <input type="text" class="form-control" id="inputName" name="content" value="@Model.Content">
-            </div>
-             <div class="col-md-12">
-                <label for="inputName" class="form-label">Article's Creation Date</label>
-               <input type="date" class="form-control"
-                    name="CreatedDate"
-                    value="@(Model.CreatedDate == DateTime.MinValue
-                        ? DateTime.Today.ToString("yyyy-MM-dd")
-                        : Model.CreatedDate.ToString("yyyy-MM-dd"))">
-            </div>
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Category</label>
-                <select asp-for="CategoryId" asp-items="categories" class="form-select">
-                    <option value="">Select category</option>
-                </select>
-           </div>
-            <div class="col-md-12">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="isSlider" name="IsSlider"
-                        value="true" @(Model.IsSlider ? "checked" : "")>
-                    <label class="form-check-label" for="isSlider">Is Slider</label>
-                    <input type="hidden" name="IsSlider" value="false" />
-                </div>
-            </div>
-            <div class="col-md-12">
-                <label asp-for="AppUserId" class="form-label">Author</label>
-                <select asp-for="AppUserId" asp-items="@((List<SelectListItem>)ViewBag.Authors)" class="form-select">
-                    <option value="">Select author</option>
-                </select>
-            </div>
 
+        .article-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
 
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary px-5">Create</button>
-            </div>
-        </form>
-        </div>
+        .article-actions button,
+        .article-actions a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<main class="page-content article-page">
+
+    <div class="article-header">
+        <h3>Article Management</h3>
+        <p>Create and publish new articles on your platform.</p>
     </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger article-error">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @ViewBag.Error
+        </div>
+    }
+
+    <form method="post" asp-action="CreateArticle">
+
+        @Html.AntiForgeryToken()
+
+        <!-- ARTICLE INFORMATION -->
+        <div class="article-form-card">
+
+            <div class="form-heading">
+
+                <div class="form-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <div>
+                    <h5>Article Information</h5>
+                    <p>Enter the main information and content of your article.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-12">
+
+                    <label class="article-form-label" for="title">
+                        Article Title
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-type"></i>
+
+                        <input type="text"
+                               class="article-input"
+                               id="title"
+                               name="title"
+                               value="@Model?.Title"
+                               placeholder="Enter article title..."
+                               required />
+                    </div>
+
+                </div>
+
+                <div class="col-md-12">
+
+                    <label class="article-form-label" for="content">
+                        Article Content
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-text-paragraph"></i>
+
+                        <textarea class="article-textarea"
+                                  id="content"
+                                  name="content"
+                                  placeholder="Write your article content here..."
+                                  required>@Model?.Content</textarea>
+                    </div>
+
+                    <div class="form-hint">
+                        Write the main content of your article.
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="article-form-label" for="CreatedDate">
+                        Creation Date
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-calendar3"></i>
+
+                        <input type="date"
+                               class="article-input"
+                               id="CreatedDate"
+                               name="CreatedDate"
+                               value="@(Model == null || Model.CreatedDate == DateTime.MinValue
+                                   ? DateTime.Today.ToString("yyyy-MM-dd")
+                                   : Model.CreatedDate.ToString("yyyy-MM-dd"))" />
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MEDIA AND SETTINGS -->
+        <div class="article-form-card">
+
+            <div class="form-heading">
+
+                <div class="form-icon">
+                    <i class="bi bi-images"></i>
+                </div>
+
+                <div>
+                    <h5>Media & Settings</h5>
+                    <p>Configure article images, category and author information.</p>
+                </div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="article-form-label" for="coverImageUrl">
+                        Cover Image URL
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-image"></i>
+
+                        <input type="url"
+                               class="article-input"
+                               id="coverImageUrl"
+                               name="coverImageUrl"
+                               value="@Model?.CoverImageUrl"
+                               placeholder="https://example.com/cover.jpg" />
+                    </div>
+
+                    <div class="form-hint">
+                        Enter the URL of your article cover image.
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="article-form-label" for="mainImageUrl">
+                        Main Image URL
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-card-image"></i>
+
+                        <input type="url"
+                               class="article-input"
+                               id="mainImageUrl"
+                               name="mainImageUrl"
+                               value="@Model?.MainImageUrl"
+                               placeholder="https://example.com/main.jpg" />
+                    </div>
+
+                    <div class="form-hint">
+                        Enter the main image URL of your article.
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label asp-for="CategoryId" class="article-form-label">
+                        Category
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-folder2-open"></i>
+
+                        <select asp-for="CategoryId"
+                                asp-items="categories"
+                                class="article-select">
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label asp-for="AppUserId" class="article-form-label">
+                        Author
+                    </label>
+
+                    <div class="article-input-wrapper">
+                        <i class="bi bi-person"></i>
+
+                        <select asp-for="AppUserId"
+                                asp-items="authors"
+                                class="article-select">
+                            <option value="">Select author</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="col-md-12">
+
+                    <div class="slider-option">
+
+                        <div class="slider-info">
+
+                            <div class="slider-icon">
+                                <i class="bi bi-images"></i>
+                            </div>
+
+                            <div>
+                                <h6>Display in Slider</h6>
+                                <p>Show this article in the featured slider section.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="isSlider"
+                                   name="IsSlider"
+                                   value="true"
+                                   @(Model?.IsSlider == true ? "checked" : "") />
+
+                            <input type="hidden"
+                                   name="IsSlider"
+                                   value="false" />
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="article-actions">
+
+            <button type="submit" class="btn-create-article">
+                <i class="bi bi-plus-lg"></i>
+                Create Article
+            </button>
+
+            <a href="/Article/ArticleList" class="btn-cancel">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
 
 </main>

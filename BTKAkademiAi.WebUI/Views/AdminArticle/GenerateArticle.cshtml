@@ -1,0 +1,205 @@
+
+@{
+    ViewData["Title"] = "AI Article Generator";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .ai-container {
+        max-width: 1100px;
+        margin: 30px auto;
+    }
+
+    .ai-header {
+        margin-bottom: 25px;
+    }
+
+    .ai-header h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .ai-header p {
+        color: #8490a5;
+        margin-top: 8px;
+    }
+
+    .ai-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.03);
+    }
+
+    .ai-label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .ai-input, .ai-output {
+        width: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 14px;
+        outline: none;
+        transition: .2s;
+    }
+
+    .ai-input:focus, .ai-output:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67,97,238,.1);
+    }
+
+    .ai-output {
+        min-height: 400px;
+        resize: vertical;
+        line-height: 1.8;
+    }
+
+    .ai-button {
+        background: #4361ee;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .ai-button:hover {
+        background: #304bd1;
+        transform: translateY(-2px);
+    }
+
+    .copy-button {
+        background: #edf2ff;
+        color: #4361ee;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+    .copy-button:hover {
+        background: #dfe7ff;
+    }
+
+    .ai-error {
+        background: #fff1f2;
+        color: #be123c;
+        padding: 13px 16px;
+        border-radius: 9px;
+        margin-bottom: 20px;
+    }
+
+    .ai-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        background: #edf2ff;
+        color: #4361ee;
+        border-radius: 12px;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="ai-container">
+
+    <div class="ai-header">
+        <h2>AI Article Generator</h2>
+        <p>Generate SEO-friendly articles with artificial intelligence.</p>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="ai-error">
+            <i class="bi bi-exclamation-circle"></i>
+            @ViewBag.Error
+        </div>
+    }
+
+    <div class="ai-card">
+
+        <div class="ai-icon">
+            <i class="bi bi-stars"></i>
+        </div>
+
+        <h5 class="fw-bold mb-2">Generate a New Article</h5>
+        <p class="text-muted mb-4">
+            Enter a topic and let AI create a detailed article for you.
+        </p>
+
+        <form asp-controller="AdminArticle"
+              asp-action="GenerateArticle"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <label class="ai-label" for="topic">
+                Article Topic
+            </label>
+
+            <input type="text"
+                   id="topic"
+                   name="topic"
+                   class="ai-input mb-4"
+                   placeholder="e.g. Artificial Intelligence in Healthcare"
+                   value="@ViewBag.Topic"
+                   required />
+
+            <button type="submit" class="ai-button">
+                <i class="bi bi-magic me-2"></i>
+                Generate Article
+            </button>
+
+        </form>
+    </div>
+
+    @if (ViewBag.GeneratedArticle != null)
+    {
+        <div class="ai-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h5 class="fw-bold mb-1">Generated Article</h5>
+                    <small class="text-muted">
+                        You can edit the generated content before using it.
+                    </small>
+                </div>
+
+                <button type="button"
+                        class="copy-button"
+                        onclick="copyArticle()">
+                    <i class="bi bi-clipboard me-2"></i>
+                    Copy Article
+                </button>
+            </div>
+
+            <textarea id="generatedArticle"
+                      class="ai-output">@ViewBag.GeneratedArticle</textarea>
+
+        </div>
+    }
+
+</div>
+
+<script>
+    function copyArticle() {
+        const article = document.getElementById("generatedArticle");
+
+        if (!article) return;
+
+        navigator.clipboard.writeText(article.value)
+            .then(() => alert("Article copied successfully!"))
+            .catch(() => alert("Could not copy the article."));
+    }
+</script>

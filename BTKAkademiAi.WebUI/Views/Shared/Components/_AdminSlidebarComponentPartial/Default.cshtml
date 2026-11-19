@@ -7,14 +7,14 @@
         <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Dashboards">
         <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-dashboards" type="button"><i class="bi bi-house-door-fill"></i></button>
         </li>
-        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Application">
-        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-application" type="button"><i class="bi bi-grid-fill"></i></button>
+        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Categories">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-categories" type="button"><i class="bi bi-grid-fill"></i></button>
         </li>
-        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Widgets">
-        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-widgets" type="button"><i class="bi bi-briefcase-fill"></i></button>
+        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Articles">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-articles" type="button"><i class="bi bi-briefcase-fill"></i></button>
         </li>
-        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="eCommerce">
-        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-ecommerce" type="button"><i class="bi bi-bag-check-fill"></i></button>
+        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Comments">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-comments" type="button"><i class="bi bi-chat-left-text-fill"></i></button>
         </li>
         <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="right" title="Components">
         <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-components" type="button"><i class="bi bi-bookmark-star-fill"></i></button>
@@ -74,31 +74,40 @@
             <a href="index5.html" class="list-group-item"><i class="bi bi-cast"></i>CMS Dashboard</a>
         </div>
         </div>
-        <div class="tab-pane fade" id="pills-application">
+        <div class="tab-pane fade" id="pills-categories">
         <div class="list-group list-group-flush">
             <div class="list-group-item">
             <div class="d-flex w-100 justify-content-between">
-                <h5 class="mb-0">Application</h5>
+                <h5 class="mb-0">Categories</h5>
             </div>
-            <small class="mb-0">Some placeholder content</small>
+            <small class="mb-0">Categories operations</small>
             </div>
-            <a href="app-emailbox.html" class="list-group-item"><i class="bi bi-envelope"></i>Email</a>
-            <a href="app-chat-box.html" class="list-group-item"><i class="bi bi-chat-left-text"></i>Chat Box</a>
-            <a href="app-file-manager.html" class="list-group-item"><i class="bi bi-archive"></i>File Manager</a>
-            <a href="app-to-do.html" class="list-group-item"><i class="bi bi-check2-square"></i>Todo List</a>
-            <a href="app-invoice.html" class="list-group-item"><i class="bi bi-receipt"></i>Invoice</a>
+            <a href="/Category/Category/" class="list-group-item"><i class="bi bi-envelope"></i>Category Lists</a>
+            <a href="/Category/CreateCategory/" class="list-group-item"><i class="bi bi-chat-left-text"></i>New Category</a>
         </div>
         </div>
-        <div class="tab-pane fade" id="pills-widgets">
+        <div class="tab-pane fade" id="pills-articles">
         <div class="list-group list-group-flush">
             <div class="list-group-item">
             <div class="d-flex w-100 justify-content-between">
-                <h5 class="mb-0">Widgets</h5>
+                <h5 class="mb-0">Articles</h5>
+            </div>
+            <small class="mb-0">Article operations</small>
+            </div>
+            <a href="/AdminArticle/ArticleList/" class="list-group-item"><i class="bi bi-envelope"></i>Article Lists</a>
+            <a href="/AdminArticle/CreateArticle/" class="list-group-item"><i class="bi bi-chat-left-text"></i>New Article</a>
+
+        </div>
+        </div>
+        <div class="tab-pane fade" id="pills-comments">
+        <div class="list-group list-group-flush">
+            <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-0">Comments</h5>
             </div>
             <small class="mb-0">Some placeholder content</small>
             </div>
-            <a href="widgets-static-widgets.html" class="list-group-item"><i class="bi bi-box"></i>Static Widgets</a>
-            <a href="widgets-data-widgets.html" class="list-group-item"><i class="bi bi-bar-chart"></i>Data Widgets</a>
+            <a href="/Comment/CommentList/" class="list-group-item"><i class="bi bi-chat-left-text"></i>Comments List</a>
         </div>
         </div>
         <div class="tab-pane fade" id="pills-ecommerce">

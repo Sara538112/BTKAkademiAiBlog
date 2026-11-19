@@ -1,40 +1,255 @@
+
 @model CreateCategoryDto
+
 @{
     ViewData["Title"] = "Create Category";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
-<main class="page-content">
-    <!--breadcrumb-->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-    <div class="breadcrumb-title pe-3">Category</div>
-    <div class="ps-3">
-        <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-0 p-0">
-            <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">Add New Category</li>
-        </ol>
-        </nav>
-    </div>
-    </div>
-    <!--end breadcrumb-->
+<style>
+    .category-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
 
-    <div class="card">
-        <div class="card-body">
-        <div class="d-flex align-items-center">
-            <h5 class="mb-0">Create A New Category</h5>
+    .category-header {
+        margin-bottom: 25px;
+    }
+
+    .category-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .category-header p {
+        color: #8490a5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .category-form-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+        max-width: 850px;
+    }
+
+    .form-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .form-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        background: #edf2ff;
+        color: #4361ee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    .form-heading h5 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #243047;
+        margin-bottom: 5px;
+    }
+
+    .form-heading p {
+        font-size: 13px;
+        color: #98a2b3;
+        margin: 0;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475467;
+        margin-bottom: 9px;
+    }
+
+    .category-input-wrapper {
+        position: relative;
+    }
+
+    .category-input-wrapper i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #98a2b3;
+        font-size: 17px;
+    }
+
+    .category-input {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #e4e9f0;
+        border-radius: 10px;
+        padding: 10px 15px 10px 43px;
+        font-size: 14px;
+        color: #344054;
+        outline: none;
+        transition: .2s;
+    }
+
+    .category-input:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .10);
+    }
+
+    .category-input::placeholder {
+        color: #b0b8c5;
+    }
+
+    .form-hint {
+        font-size: 12px;
+        color: #98a2b3;
+        margin-top: 9px;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .btn-create {
+        background: #4361ee;
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: .2s;
+    }
+
+    .btn-create:hover {
+        background: #304bd1;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(67, 97, 238, .2);
+    }
+
+    .btn-cancel {
+        background: #f4f5f8;
+        color: #667085;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-cancel:hover {
+        background: #e9ebf0;
+        color: #344054;
+    }
+
+    @@media(max-width: 576px) {
+        .category-form-card {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-actions button,
+        .form-actions a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<main class="page-content category-page">
+
+    <div class="category-header">
+        <h3>Category Management</h3>
+        <p>Create and organize your content categories.</p>
+    </div>
+
+    <div class="category-form-card">
+
+        <div class="form-heading">
+
+            <div class="form-icon">
+                <i class="bi bi-folder-plus"></i>
+            </div>
+
+            <div>
+                <h5>Create A New Category</h5>
+                <p>Add a new category to your content management system.</p>
+            </div>
+
         </div>
-        <form class="row g-3" method="post" asp-action="CreateCategory">
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Category Name</label>
-                <input type="text" class="form-control" id="inputName" name="categoryName" value="@Model.categoryName">
+
+        <form method="post" asp-action="CreateCategory">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+
+                <label for="categoryName" class="form-label">
+                    Category Name
+                </label>
+
+                <div class="category-input-wrapper">
+
+                    <i class="bi bi-tag"></i>
+
+                    <input type="text"
+                           class="category-input"
+                           id="categoryName"
+                           name="categoryName"
+                           value="@Model?.categoryName"
+                           placeholder="Enter category name..."
+                           required
+                           maxlength="100"
+                           autocomplete="off" />
+
+                </div>
+
+                <div class="form-hint">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Enter a descriptive name for your new category.
+                </div>
+
             </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary px-5">Create</button>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn-create">
+                    <i class="bi bi-plus-lg"></i>
+                    Create Category
+                </button>
+
+                <a href="/Category/CategoryList" class="btn-cancel">
+                    Cancel
+                </a>
+
             </div>
+
         </form>
-        </div>
+
     </div>
 
 </main>

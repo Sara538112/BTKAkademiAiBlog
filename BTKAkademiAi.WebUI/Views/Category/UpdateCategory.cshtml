@@ -1,42 +1,264 @@
+
 @model UpdateCategoryDto
+
 @{
     ViewData["Title"] = "Update Category";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
-<main class="page-content">
-    <!--breadcrumb-->
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-    <div class="breadcrumb-title pe-3">Category</div>
-    <div class="ps-3">
-        <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-0 p-0">
-            <li class="breadcrumb-item"><a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">Update Category</li>
-        </ol>
-        </nav>
-    </div>
-    </div>
-    <!--end breadcrumb-->
+<style>
+    .category-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
 
-    <div class="card">
-        <div class="card-body">
-        <div class="d-flex align-items-center">
-            <h5 class="mb-0">Update Category</h5>
+    .category-header {
+        margin-bottom: 25px;
+    }
+
+    .category-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .category-header p {
+        color: #8490a5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .category-form-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+        max-width: 850px;
+    }
+
+    .form-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .form-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        background: #fff6e5;
+        color: #e5a126;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    .form-heading h5 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #243047;
+        margin-bottom: 5px;
+    }
+
+    .form-heading p {
+        font-size: 13px;
+        color: #98a2b3;
+        margin: 0;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475467;
+        margin-bottom: 9px;
+    }
+
+    .category-input-wrapper {
+        position: relative;
+    }
+
+    .category-input-wrapper i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #98a2b3;
+        font-size: 17px;
+    }
+
+    .category-input {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #e4e9f0;
+        border-radius: 10px;
+        padding: 10px 15px 10px 43px;
+        font-size: 14px;
+        color: #344054;
+        outline: none;
+        transition: .2s;
+    }
+
+    .category-input:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .10);
+    }
+
+    .form-hint {
+        font-size: 12px;
+        color: #98a2b3;
+        margin-top: 9px;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .btn-update {
+        background: #4361ee;
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: .2s;
+    }
+
+    .btn-update:hover {
+        background: #304bd1;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(67, 97, 238, .2);
+    }
+
+    .btn-cancel {
+        background: #f4f5f8;
+        color: #667085;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-cancel:hover {
+        background: #e9ebf0;
+        color: #344054;
+    }
+
+    .validation-message {
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    @@media(max-width: 576px) {
+        .category-form-card {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-actions button,
+        .form-actions a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<main class="page-content category-page">
+
+    <div class="category-header">
+        <h3>Category Management</h3>
+        <p>Update and manage your existing categories.</p>
+    </div>
+
+    <div class="category-form-card">
+
+        <div class="form-heading">
+
+            <div class="form-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div>
+                <h5>Edit Category</h5>
+                <p>Modify the name of your existing category.</p>
+            </div>
+
         </div>
-        <form class="row g-3" method="post" asp-action="UpdateCategory">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <form method="post" asp-action="UpdateCategory">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger validation-message mb-3">
+            </div>
+
             <input type="hidden" asp-for="categoryId" />
-            <div class="col-md-12">
-                <label for="inputName" class="form-label">Category Name</label>
-                <input type="text" class="form-control" id="inputName" asp-for="categoryName">
+
+            <div class="mb-3">
+
+                <label asp-for="categoryName" class="form-label">
+                    Category Name
+                </label>
+
+                <div class="category-input-wrapper">
+
+                    <i class="bi bi-tag"></i>
+
+                    <input type="text"
+                           class="category-input"
+                           asp-for="categoryName"
+                           placeholder="Enter category name..."
+                           required
+                           maxlength="100"
+                           autocomplete="off" />
+
+                </div>
+
+                <span asp-validation-for="categoryName"
+                      class="text-danger validation-message">
+                </span>
+
+                <div class="form-hint">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Make sure the category name is clear and descriptive.
+                </div>
+
             </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary px-5">Update</button>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn-update">
+                    <i class="bi bi-check2-circle"></i>
+                    Save Changes
+                </button>
+
+                <a href="/Category/CategoryList" class="btn-cancel">
+                    Cancel
+                </a>
+
             </div>
+
         </form>
-        </div>
+
     </div>
 
 </main>

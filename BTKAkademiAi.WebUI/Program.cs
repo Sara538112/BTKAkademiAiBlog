@@ -1,3 +1,4 @@
+using BTKAkademiAi.WebUI.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +8,8 @@ builder.Services.AddHttpClient("api", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]);
 });
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<OpenAiService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

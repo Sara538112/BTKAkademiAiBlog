@@ -3,17 +3,23 @@ using BTKAkademiAi.WebUI.Dtos;
 using BTKAkademiAi.WebUI.Dtos.ArticleDtos;
 using BTKAkademiAi.WebUI.Dtos.RegisterDtos;
 using BTKAkademiAi.WebUI.Dtos.CategoryDtos;
-using Newtonsoft.Json;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using BTKAkademiAi.WebUI.Services;
+using Newtonsoft.Json;
+
 
 namespace BTKAkademiAi.WebUI.Controllers
 {
     public class AdminArticleController : Controller{
         private readonly IHttpClientFactory _httpClientFactory;
-
-        public AdminArticleController(IHttpClientFactory httpClientFactory)
+        private readonly IConfiguration _configuration;
+        private readonly OpenAiService _openAiService;
+       
+        public AdminArticleController(IHttpClientFactory httpClientFactory, IConfiguration configuration , OpenAiService openAiService)
         {
             _httpClientFactory = httpClientFactory;
+            _configuration = configuration;
+            _openAiService= openAiService;
         }
         
         public async Task<IActionResult> ArticleList()
@@ -138,6 +144,37 @@ namespace BTKAkademiAi.WebUI.Controllers
             return RedirectToAction("ArticleList");
 
         }
+        [HttpGet]
+        public IActionResult GenerateArticle(){
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> GenerateArticle(string topic)
+        {
+            ViewBag.Topic = topic;
+
+            if (string.IsNullOrWhiteSpace(topic))
+            {
+                ViewBag.Error = "Lütfen bir makale konusu giriniz.";
+                return View();
+            }
+
+            try
+            {
+                var article = await _openAiService.GenerateArticleAsync(topic);
+
+                ViewBag.Article = article;
+
+                return View();
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+
 
     }
 }
