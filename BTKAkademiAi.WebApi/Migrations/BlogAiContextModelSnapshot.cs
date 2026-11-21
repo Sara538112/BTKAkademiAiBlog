@@ -201,7 +201,7 @@ namespace BTKAkademiAi.Migrations
                     b.Property<string>("AppUserId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int?>("ArticleId")
+                    b.Property<int>("ArticleId")
                         .HasColumnType("int");
 
                     b.Property<string>("CommentStatus")
@@ -217,6 +217,9 @@ namespace BTKAkademiAi.Migrations
 
                     b.Property<bool>("IsConfirmed")
                         .HasColumnType("bit");
+
+                    b.Property<float>("rating")
+                        .HasColumnType("real");
 
                     b.HasKey("Id");
 
@@ -487,11 +490,15 @@ namespace BTKAkademiAi.Migrations
                         .WithMany("Comments")
                         .HasForeignKey("AppUserId");
 
-                    b.HasOne("BTKAkademiAi.WebApi.Models.Article", null)
+                    b.HasOne("BTKAkademiAi.WebApi.Models.Article", "Article")
                         .WithMany("Comments")
-                        .HasForeignKey("ArticleId");
+                        .HasForeignKey("ArticleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("AppUser");
+
+                    b.Navigation("Article");
                 });
 
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.TradingVideo", b =>

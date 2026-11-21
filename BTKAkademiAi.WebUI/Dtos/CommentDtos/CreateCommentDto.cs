@@ -14,5 +14,7 @@ namespace BTKAkademiAi.WebUI.Dtos.CommentDtos
 
         public bool IsConfirmed { get; set; }
         public string CommentStatus { get; set; }
+
+        public float rating {get; set;}
     }
 }

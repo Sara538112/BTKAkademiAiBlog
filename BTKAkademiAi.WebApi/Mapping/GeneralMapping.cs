@@ -34,6 +34,14 @@ namespace BTKAkademiAi.WebApi.Mapping
                     opt => opt.MapFrom(src =>
                         src.AppUser != null ? src.AppUser.ImageUrl : ""));
 
+            CreateMap<Comment, CommentWithArticleAndAuthorDto>()
+            .ForMember(dest => dest.Id , opt => opt.MapFrom(src=> src.Id))
+            .ForMember(dest => dest.ArticleId , opt => opt.MapFrom(src=> src.Article.ArticleId))
+            .ForMember(dest => dest.AppUserName , opt => opt.MapFrom(src=> src.AppUser.Name))
+            .ForMember(dest => dest.AppUserSurname , opt => opt.MapFrom(src=> src.AppUser.Surname))
+            .ForMember(dest => dest.AppUserImageUrl , opt => opt.MapFrom(src=> src.AppUser.ImageUrl))
+            .ForMember(dest => dest.rating, opt => opt.MapFrom(src => src.rating));
+
             CreateMap<Article, CreateArticleDto>().ReverseMap();
             CreateMap<Article, UpdateArticleDto>().ReverseMap();
             CreateMap<Article, GetArticleDto>().ReverseMap();

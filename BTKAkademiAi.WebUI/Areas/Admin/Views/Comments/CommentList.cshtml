@@ -1,0 +1,471 @@
+
+@model List<CommentWithArticleAndAuthorDto>
+
+@{
+    ViewData["Title"] = "Comment Management";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .comment-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
+
+    .comment-header {
+        margin-bottom: 25px;
+    }
+
+    .comment-header h3 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .comment-header p {
+        color: #8490a5;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .comment-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+    }
+
+    .comment-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .summary-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 14px;
+        background: #edf2ff;
+        color: #4361ee;
+        font-size: 23px;
+    }
+
+    .summary-info h4 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+        color: #243047;
+    }
+
+    .summary-info span {
+        color: #929bad;
+        font-size: 13px;
+    }
+
+    .comment-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .comment-search {
+        position: relative;
+        width: 280px;
+        max-width: 100%;
+    }
+
+    .comment-search i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #98a2b3;
+    }
+
+    .comment-search input {
+        width: 100%;
+        border: 1px solid #e6eaf0;
+        border-radius: 10px;
+        padding: 11px 15px 11px 42px;
+        outline: none;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .comment-search input:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .10);
+    }
+
+    .comment-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .comment-table thead th {
+        background: #f7f8fc;
+        color: #8490a5;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        padding: 15px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .comment-table thead th:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .comment-table thead th:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .comment-table tbody td {
+        padding: 17px 15px;
+        border-bottom: 1px solid #f0f2f6;
+        vertical-align: middle;
+        font-size: 13px;
+        color: #526078;
+    }
+
+    .comment-table tbody tr {
+        transition: .2s;
+    }
+
+    .comment-table tbody tr:hover {
+        background: #fafbff;
+    }
+
+    .comment-id {
+        color: #a0a9b8;
+        font-weight: 600;
+    }
+
+    .comment-content {
+        min-width: 250px;
+        max-width: 420px;
+        color: #344054;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .author-info {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        white-space: nowrap;
+    }
+
+    .author-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #f0f3f8;
+        color: #667085;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .comment-date {
+        white-space: nowrap;
+        color: #8490a5;
+        font-size: 12px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        background: #f0f2f5;
+        color: #667085;
+    }
+
+    .status-badge i {
+        font-size: 9px;
+    }
+
+    .comment-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 20px;
+        color: #98a2b3;
+        font-size: 12px;
+    }
+
+    .empty-comment {
+        text-align: center;
+        padding: 35px !important;
+        color: #98a2b3 !important;
+    }
+
+    @@media(max-width: 768px) {
+        .comment-card {
+            padding: 15px;
+        }
+
+        .comment-toolbar {
+            align-items: stretch;
+        }
+
+        .comment-search {
+            width: 100%;
+        }
+
+        .comment-table {
+            min-width: 850px;
+        }
+    }
+
+    .rating-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    }
+
+    .rating-stars {
+        position: relative;
+        display: inline-block;
+        font-size: 19px;
+        letter-spacing: 1px;
+        line-height: 1;
+    }
+
+    .rating-stars-empty {
+        color: #e2e8f0;
+    }
+
+    .rating-stars-filled {
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        color: #f5b301;
+    }
+
+    .rating-value {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+</style>
+
+<main class="page-content comment-page">
+
+    <div class="comment-header">
+        <h3>Comment Management</h3>
+        <p>Monitor and manage user comments on your platform.</p>
+    </div>
+
+    <div class="comment-card">
+
+        <!-- Summary -->
+        <div class="comment-summary">
+
+            <div class="summary-icon">
+                <i class="bi bi-chat-left-text-fill"></i>
+            </div>
+
+            <div class="summary-info">
+                <h4>@(Model?.Count ?? 0)</h4>
+                <span>Total Comments</span>
+            </div>
+
+        </div>
+
+        <!-- Toolbar -->
+        <div class="comment-toolbar">
+
+            <div>
+                <h5 class="fw-bold mb-1">All Comments</h5>
+                <small class="text-muted">
+                    View and monitor user feedback
+                </small>
+            </div>
+
+            <div class="comment-search">
+                <i class="bi bi-search"></i>
+
+                <input type="text"
+                       id="commentSearch"
+                       placeholder="Search comments..." />
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+
+            <table class="comment-table">
+
+                <thead>
+                    <tr>
+                        <th style="width: 7%">ID</th>
+                        <th>Article Id</th>
+                        <th>Comment Content</th>
+                        <th>Author</th>
+                        <th>Rating</th>
+                        <th>Created Date</th>
+
+                    </tr>
+                </thead>
+
+                <tbody id="commentTableBody">
+
+                    @foreach (var item in Model)
+                    {
+                        <tr class="comment-row">
+
+                            <td>
+                                <span class="comment-id">
+                                    #@item.Id
+                                </span>
+                            </td>
+                             <td>
+                                <span class="article-id">
+                                    #@item.ArticleId
+                                </span>
+                            </td>
+                            <td>
+                                <div class="comment-content">
+                                    @{
+                                        var shortContent = item.Content?.Length > 40
+                                            ? item.Content.Substring(0, 40) + "..."
+                                            : item.Content;
+                                    }
+
+                                    @shortContent
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="author-info">
+
+                                    <div class="author-icon">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+
+                                    <span>
+                                        @item.AppUserName @item.AppUserSurname
+                                    </span>
+
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var ratingValue = Math.Clamp((double)item.rating, 0, 5);
+                                    var ratingPercent = ratingValue / 5 * 100;
+                                }
+
+                                <div class="rating-container">
+                                    <div class="rating-stars"
+                                        title="@ratingValue.ToString("0.0") / 5">
+
+                                        <span class="rating-stars-empty">★★★★★</span>
+
+                                        <span class="rating-stars-filled"
+                                            style="width: @(ratingPercent.ToString(System.Globalization.CultureInfo.InvariantCulture))%">
+                                            ★★★★★
+                                        </span>
+                                    </div>
+
+                                    <span class="rating-value">
+                                        @ratingValue.ToString("0.0")
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="comment-date">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    @item.CreatedAt.ToString("dd.MM.yyyy")
+                                </span>
+                            </td>
+
+                        </tr>
+                    }
+
+                    <tr id="noCommentResult" style="display:none;">
+                        <td colspan="5" class="empty-comment">
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+                            No matching comments found.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="comment-footer">
+
+            <span>
+                Showing @(Model?.Count ?? 0) comments
+            </span>
+
+            <span>
+                Comment Management
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("commentSearch");
+        const rows = document.querySelectorAll(".comment-row");
+        const noResult = document.getElementById("noCommentResult");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLocaleLowerCase('tr-TR');
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+
+                const rowText = row.textContent.toLocaleLowerCase('tr-TR');
+
+                const isVisible = rowText.includes(searchValue);
+
+                row.style.display = isVisible ? "" : "none";
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+            noResult.style.display = visibleCount === 0 ? "" : "none";
+
+        });
+
+    });
+</script>

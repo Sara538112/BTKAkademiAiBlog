@@ -74,6 +74,14 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(comment);
         }
 
+        [HttpGet("CommentWithArticleAndAuthor")]
+        public async Task<IActionResult> CommentWithArticleAndAuthor(){
+            var values = await _context.Comments.Include(a => a.Article).Include(y => y.AppUser)
+                .ToListAsync();
+
+            var dto = _mapper.Map<List<CommentWithArticleAndAuthorDto>>(values);
+            return Ok(dto);
+        }
     }
 
 }

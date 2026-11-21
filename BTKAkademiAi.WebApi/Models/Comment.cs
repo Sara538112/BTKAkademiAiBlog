@@ -15,5 +15,7 @@ namespace BTKAkademiAi.WebApi.Models
 
         public bool IsConfirmed { get; set; }
         public string CommentStatus { get; set; } // "Confirmed" or "Unconfirmed"
+
+        public float rating {get; set;}
     }
 }
