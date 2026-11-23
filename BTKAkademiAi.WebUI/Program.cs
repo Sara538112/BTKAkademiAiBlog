@@ -3,6 +3,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddHttpClient();
+builder.Services.AddScoped<BTKAkademiAi.WebUI.Services.IAiEmailReplyService, BTKAkademiAi.WebUI.Services.AiEmailReplyService>();
+builder.Services.AddScoped<BTKAkademiAi.WebUI.Services.IMailSender, BTKAkademiAi.WebUI.Services.SmtpMailSender>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpClient("api", client =>
 {

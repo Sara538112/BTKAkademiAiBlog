@@ -1,0 +1,83 @@
+@model BTKAkademiAi.WebUI.Areas.Admin.Models.EmailReplyViewModel
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+
+            <div class="text-center mb-4">
+                <h3 class="fw-bold mb-1">AI Destekli Mail Yanıtı</h3>
+                <p class="text-muted mb-0">Gelen maili yapıştırın, AI taslak hazırlasın, kontrol edip gönderin.</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Error))
+            {
+                <div class="alert alert-danger border-0 shadow-sm text-break">@Model.Error</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.Success))
+            {
+                <div class="alert alert-success border-0 shadow-sm">@Model.Success</div>
+            }
+
+            <form method="post" asp-area="Admin" asp-controller="AdminEmail">
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-transparent fw-semibold">Gelen Mail</div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Gönderen Adı</label>
+                                <input asp-for="SenderFullName" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Gönderen E-posta</label>
+                                <input asp-for="SenderEmail" type="email" class="form-control" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Konu</label>
+                                <input asp-for="MessageSubject" class="form-control" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Mail İçeriği</label>
+                                <textarea asp-for="MessageDetail" class="form-control" rows="6"></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Ton</label>
+                                <select asp-for="Tone" class="form-select">
+                                    <option>Profesyonel</option>
+                                    <option>Samimi</option>
+                                    <option>Resmi</option>
+                                    <option>Kısa ve net</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" asp-action="GenerateReply" class="btn btn-primary mt-3">
+                            AI ile Yanıt Oluştur
+                        </button>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.GeneratedReply))
+                {
+                    <div class="card border-0 shadow-sm" style="border-left: 5px solid #3b5bfd !important;">
+                        <div class="card-header bg-transparent fw-semibold">Yanıt Taslağı (düzenleyebilirsiniz)</div>
+                        <div class="card-body">
+                            <textarea asp-for="GeneratedReply" class="form-control" rows="10"></textarea>
+                            <div class="mt-3 d-flex gap-2">
+                                <button type="submit" asp-action="Send" class="btn btn-success"
+                                        onclick="return confirm('Mail gönderilsin mi?');">
+                                    Gönder
+                                </button>
+                                <button type="submit" asp-action="GenerateReply" class="btn btn-outline-secondary">
+                                    Yeniden Oluştur
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</div>
