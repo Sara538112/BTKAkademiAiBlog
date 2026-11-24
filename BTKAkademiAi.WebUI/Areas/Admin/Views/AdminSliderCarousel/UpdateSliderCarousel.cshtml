@@ -1,0 +1,108 @@
+@using BTKAkademiAi.WebUI.Dtos.SliderCarouselDtos
+@model UpdateSliderCarouselDto
+
+@{
+    ViewData["Title"] = "Update Slider";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .slider-page { padding: 10px 5px 30px; color: #243047; }
+    .slider-header { margin-bottom: 25px; }
+    .slider-header h3 { font-size: 24px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+    .slider-header p { color: #8490a5; font-size: 14px; margin: 0; }
+
+    .slider-form-card {
+        background: #fff; border: 1px solid #edf0f5; border-radius: 16px;
+        padding: 30px; box-shadow: 0 4px 20px rgba(20, 40, 80, .04); max-width: 850px;
+    }
+    .form-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 28px; }
+    .form-icon {
+        width: 55px; height: 55px; border-radius: 14px; background: #fff6e5; color: #f0a42b;
+        display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .form-heading h5 { font-size: 18px; font-weight: 700; color: #243047; margin-bottom: 5px; }
+    .form-heading p { font-size: 13px; color: #98a2b3; margin: 0; }
+    .form-label { font-size: 13px; font-weight: 600; color: #475467; margin-bottom: 9px; }
+
+    .slider-input-wrapper { position: relative; }
+    .slider-input-wrapper i { position: absolute; left: 15px; top: 14px; color: #98a2b3; font-size: 17px; }
+    .slider-input {
+        width: 100%; min-height: 48px; border: 1px solid #e4e9f0; border-radius: 10px;
+        padding: 10px 15px 10px 43px; font-size: 14px; color: #344054; outline: none; transition: .2s;
+    }
+    .slider-input:focus { border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67, 97, 238, .10); }
+    textarea.slider-input { resize: vertical; }
+    .form-hint { font-size: 12px; color: #98a2b3; margin-top: 9px; }
+
+    .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 25px; }
+    .btn-update {
+        background: #4361ee; border: none; color: white; padding: 12px 25px; border-radius: 10px;
+        font-size: 13px; font-weight: 600; display: inline-flex; align-items: center;
+        justify-content: center; gap: 9px; transition: .2s;
+    }
+    .btn-update:hover { background: #304bd1; color: white; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(67, 97, 238, .2); }
+    .btn-cancel {
+        background: #f4f5f8; color: #667085; padding: 12px 22px; border-radius: 10px;
+        text-decoration: none; font-size: 13px; font-weight: 600; transition: .2s;
+    }
+    .btn-cancel:hover { background: #e9ebf0; color: #344054; }
+
+    @@media (max-width: 576px) {
+        .slider-form-card { padding: 20px; }
+        .form-actions { flex-direction: column; align-items: stretch; }
+        .form-actions button, .form-actions a { width: 100%; text-align: center; }
+    }
+</style>
+
+<main class="page-content slider-page">
+
+    <div class="slider-header">
+        <h3>Slider Management</h3>
+        <p>Edit your slider carousel text.</p>
+    </div>
+
+    <div class="slider-form-card">
+
+        <div class="form-heading">
+            <div class="form-icon"><i class="bi bi-pencil-square"></i></div>
+            <div>
+                <h5>Update Slider #@Model.SliderCarouselId</h5>
+                <p>Change the text and save your updates.</p>
+            </div>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-break">@ViewBag.Error</div>
+        }
+
+        <form method="post" asp-area="Admin" asp-controller="AdminSliderCarousel" asp-action="UpdateSliderCarousel">
+
+            <input type="hidden" asp-for="SliderCarouselId" />
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <div class="slider-input-wrapper">
+                    <i class="bi bi-card-text"></i>
+                    <textarea asp-for="Description" class="slider-input" rows="4"
+                              placeholder="Enter slider description..." maxlength="500" required></textarea>
+                </div>
+                <div class="form-hint">
+                    <i class="bi bi-info-circle me-1"></i>
+                    This text is displayed on the slider carousel.
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-update">
+                    <i class="bi bi-check-lg"></i> Update Slider
+                </button>
+                <a asp-area="Admin" asp-controller="AdminSliderCarousel" asp-action="SliderCarousel" class="btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</main>

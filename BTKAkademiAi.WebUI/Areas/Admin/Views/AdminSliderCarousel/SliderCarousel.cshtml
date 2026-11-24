@@ -1,0 +1,185 @@
+@using BTKAkademiAi.WebUI.Dtos.SliderCarouselDtos
+@model List<ResultSliderCarouselDto>
+
+@{
+    ViewData["Title"] = "Slider Management";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .slider-page { padding: 10px 5px 30px; color: #243047; }
+    .slider-header { margin-bottom: 25px; }
+    .slider-header h3 { font-weight: 700; font-size: 24px; margin-bottom: 5px; color: #1e293b; }
+    .slider-header p { color: #8490a5; margin: 0; font-size: 14px; }
+
+    .slider-card {
+        background: #fff; border: 1px solid #edf0f5; border-radius: 16px;
+        padding: 24px; box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+    }
+    .slider-toolbar {
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 15px; margin-bottom: 20px;
+    }
+    .slider-search { position: relative; width: 280px; max-width: 100%; }
+    .slider-search i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #98a2b3; }
+    .slider-search input {
+        width: 100%; border: 1px solid #e6eaf0; border-radius: 10px;
+        padding: 11px 15px 11px 42px; outline: none; font-size: 13px; transition: .2s;
+    }
+    .slider-search input:focus { border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67, 97, 238, .10); }
+
+    .add-slider-btn {
+        background: #4361ee; color: white !important; border-radius: 10px;
+        padding: 11px 19px; font-size: 13px; font-weight: 600; text-decoration: none;
+        transition: .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .add-slider-btn:hover { background: #304bd1; transform: translateY(-2px); box-shadow: 0 5px 12px rgba(67, 97, 238, .2); }
+
+    .slider-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .slider-table thead th {
+        background: #f7f8fc; color: #8490a5; font-size: 11px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .7px; padding: 15px 18px; border: none;
+    }
+    .slider-table thead th:first-child { border-radius: 10px 0 0 10px; }
+    .slider-table thead th:last-child { border-radius: 0 10px 10px 0; }
+    .slider-table tbody td {
+        padding: 17px 18px; border-bottom: 1px solid #f0f2f6;
+        vertical-align: middle; font-size: 13px; color: #526078;
+    }
+    .slider-table tbody tr { transition: .2s; }
+    .slider-table tbody tr:hover { background: #fafbff; }
+
+    .slider-number { color: #a0a9b8; font-weight: 600; }
+    .slider-desc { display: flex; align-items: center; gap: 12px; color: #344054; font-weight: 500; }
+    .slider-desc-icon {
+        flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        background: #f0f3ff; color: #4361ee; font-size: 16px;
+    }
+    .slider-desc-text { white-space: normal; overflow-wrap: anywhere; }
+
+    .slider-actions { display: flex; align-items: center; gap: 8px; }
+    .action-btn {
+        width: 33px; height: 33px; border-radius: 9px; display: inline-flex;
+        align-items: center; justify-content: center; text-decoration: none;
+        font-size: 14px; transition: .2s;
+    }
+    .action-edit { background: #fff6e5; color: #f0a42b; }
+    .action-delete { background: #fff0f0; color: #ed5353; }
+    .action-edit:hover { background: #f0a42b; color: white; }
+    .action-delete:hover { background: #ed5353; color: white; }
+
+    .slider-footer {
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 10px; padding-top: 20px; color: #98a2b3; font-size: 12px;
+    }
+    .empty-slider { text-align: center; padding: 35px !important; color: #98a2b3 !important; }
+</style>
+
+<main class="page-content slider-page">
+
+    <div class="slider-header">
+        <h3>Slider Management</h3>
+        <p>Manage the slider carousel texts shown on your site.</p>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger border-0 shadow-sm">@TempData["Error"]</div>
+    }
+
+    <div class="slider-card">
+
+        <div class="slider-toolbar">
+            <div>
+                <h5 class="fw-bold mb-1">All Slider Items</h5>
+                <small class="text-muted">View and manage your slider carousel</small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <div class="slider-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="sliderSearch" placeholder="Search slider..." />
+                </div>
+
+                <a asp-area="Admin" asp-controller="AdminSliderCarousel" asp-action="CreateSliderCarousel"
+                   class="add-slider-btn">
+                    <i class="bi bi-plus-lg"></i> Add Slider
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="slider-table">
+                <thead>
+                    <tr>
+                        <th style="width: 8%">ID</th>
+                        <th>Description</th>
+                        <th style="width: 12%">Operations</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="slider-row">
+                            <td><span class="slider-number">#@item.SliderCarouselId</span></td>
+                            <td>
+                                <div class="slider-desc">
+                                    <div class="slider-desc-icon"><i class="bi bi-images"></i></div>
+                                    <span class="slider-desc-text">@item.Description</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="slider-actions">
+                                    <a asp-area="Admin" asp-controller="AdminSliderCarousel" asp-action="UpdateSliderCarousel"
+                                       asp-route-id="@item.SliderCarouselId"
+                                       class="action-btn action-edit" title="Edit Slider">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-area="Admin" asp-controller="AdminSliderCarousel" asp-action="DeleteSliderCarousel"
+                                       asp-route-id="@item.SliderCarouselId"
+                                       class="action-btn action-delete" title="Delete Slider"
+                                       onclick="return confirm('Are you sure you want to delete this slider?');">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    <tr id="noSliderResult" style="@(Model.Any() ? "display:none;" : "")">
+                        <td colspan="3" class="empty-slider">
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+                            No slider items found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="slider-footer">
+            <span>Showing @(Model?.Count ?? 0) items</span>
+            <span>Slider Management</span>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("sliderSearch");
+        const rows = document.querySelectorAll(".slider-row");
+        const noResult = document.getElementById("noSliderResult");
+
+        searchInput.addEventListener("input", function () {
+            const value = this.value.toLocaleLowerCase('tr-TR');
+            let visible = 0;
+            rows.forEach(function (row) {
+                const show = row.textContent.toLocaleLowerCase('tr-TR').includes(value);
+                row.style.display = show ? "" : "none";
+                if (show) visible++;
+            });
+            noResult.style.display = visible === 0 ? "" : "none";
+        });
+    });
+</script>

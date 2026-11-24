@@ -333,6 +333,22 @@ namespace BTKAkademiAi.Migrations
                     b.ToTable("Employees");
                 });
 
+            modelBuilder.Entity("BTKAkademiAi.WebApi.Models.SliderCarousel", b =>
+                {
+                    b.Property<int>("SliderCarouselId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SliderCarouselId"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SliderCarouselId");
+
+                    b.ToTable("SlidersCarousel");
+                });
+
             modelBuilder.Entity("BTKAkademiAi.WebApi.Models.TradingVideo", b =>
                 {
                     b.Property<int>("TradingVideoId")

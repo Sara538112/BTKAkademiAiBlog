@@ -5,6 +5,8 @@ using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 using BTKAkademiAi.WebApi.Dtos.TradingVideoDtos;
 using BTKAkademiAi.WebApi.Dtos.CommentDtos;
 using BTKAkademiAi.WebApi.Dtos.ContactDtos;
+using BTKAkademiAi.WebApi.Dtos.SliderCarouselDtos;
+
 
 namespace BTKAkademiAi.WebApi.Mapping
 {
@@ -57,6 +59,11 @@ namespace BTKAkademiAi.WebApi.Mapping
             CreateMap<Contact, CreateContactDto>().ReverseMap();
             CreateMap<Contact, UpdateContactDto>().ReverseMap();
             CreateMap<Contact, GetContactByIdDto>().ReverseMap();
+
+            CreateMap<SliderCarousel, ResultSliderCarouselDto>().ReverseMap();
+            CreateMap<SliderCarousel, CreateSliderCarouselDto>().ReverseMap();
+            CreateMap<SliderCarousel, UpdateSliderCarouselDto>().ReverseMap();
+            CreateMap<SliderCarousel, GetSliderCarouselDto>().ReverseMap();
 
         }
     }
