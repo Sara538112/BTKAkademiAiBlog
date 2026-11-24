@@ -1,0 +1,424 @@
+@using BTKAkademiAi.WebUI.Dtos.ContactDtos
+@model List<ResultContactDto>
+
+@{
+    ViewData["Title"] = "Contact Management";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .Conatct-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
+
+    .Conatct-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .Conatct-header h3 {
+        font-weight: 700;
+        font-size: 24px;
+        margin-bottom: 5px;
+        color: #1e293b;
+    }
+
+    .Conatct-header p {
+        color: #8490a5;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .Conatct-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+    }
+
+    .Conatct-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .summary-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 14px;
+        background: #edf2ff;
+        color: #4361ee;
+        font-size: 23px;
+    }
+
+    .summary-info h4 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+        color: #243047;
+    }
+
+    .summary-info span {
+        color: #929bad;
+        font-size: 13px;
+    }
+
+    .Conatct-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .Conatct-search {
+        position: relative;
+        width: 280px;
+        max-width: 100%;
+    }
+
+    .Conatct-search i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #98a2b3;
+    }
+
+    .Conatct-search input {
+        width: 100%;
+        border: 1px solid #e6eaf0;
+        border-radius: 10px;
+        padding: 11px 15px 11px 42px;
+        outline: none;
+        font-size: 13px;
+        transition: .2s;
+    }
+
+    .Conatct-search input:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .10);
+    }
+
+    .add-Conatct-btn {
+        background: #4361ee;
+        color: white !important;
+        border-radius: 10px;
+        padding: 11px 19px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .add-Conatct-btn:hover {
+        background: #304bd1;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(67, 97, 238, .2);
+    }
+
+    .Conatct-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .Conatct-table thead th {
+        background: #f7f8fc;
+        color: #8490a5;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        padding: 15px 18px;
+        border: none;
+    }
+
+    .Conatct-table thead th:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .Conatct-table thead th:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .Conatct-table tbody td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #f0f2f6;
+        vertical-align: middle;
+        font-size: 13px;
+        color: #526078;
+    }
+
+    .Conatct-table tbody tr {
+        transition: .2s;
+    }
+
+    .Conatct-table tbody tr:hover {
+        background: #fafbff;
+    }
+
+    .Conatct-number {
+        color: #a0a9b8;
+        font-weight: 600;
+    }
+
+    .Conatct-phone1 .Conatct-phone2{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+        color: #344054;
+    }
+
+    .Conatct-phone1-icon .Conatct-phone2-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f3ff;
+        color: #4361ee;
+        font-size: 16px;
+    }
+
+    .Conatct-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .action-btn {
+        width: 33px;
+        height: 33px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .action-view {
+        background: #edf3ff;
+        color: #4361ee;
+    }
+
+    .action-edit {
+        background: #fff6e5;
+        color: #f0a42b;
+    }
+
+    .action-delete {
+        background: #fff0f0;
+        color: #ed5353;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-view:hover {
+        background: #4361ee;
+        color: white;
+    }
+
+    .action-edit:hover {
+        background: #f0a42b;
+        color: white;
+    }
+
+    .action-delete:hover {
+        background: #ed5353;
+        color: white;
+    }
+
+    .Conatct-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 20px;
+        color: #98a2b3;
+        font-size: 12px;
+    }
+
+    .empty-Conatct {
+        text-align: center;
+        padding: 35px !important;
+        color: #98a2b3 !important;
+    }
+
+    @@media (max-width: 768px) {
+        .Conatct-card {
+            padding: 15px;
+        }
+
+        .Conatct-header h3 {
+            font-size: 20px;
+        }
+
+        .Conatct-toolbar {
+            align-items: stretch;
+        }
+
+        .Conatct-search {
+            width: 100%;
+        }
+
+        .add-Conatct-btn {
+            justify-content: center;
+        }
+
+        .Conatct-table {
+            min-width: 550px;
+        }
+    }
+    .contact-phone, .contact-email { font-weight: 600; color: #344054; }
+    .contact-cell i { color: #4361ee; margin-right: 6px; }
+    .contact-cell {
+        min-width: 140px;
+        max-width: 220px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .contact-cell a { white-space: nowrap; }
+    .Conatct-table { table-layout: auto; }
+</style>
+
+
+<main class="page-content Conatct-page">
+
+    <div class="Conatct-header">
+        <div>
+            <h3>Contact Management</h3>
+            <p>Manage and organize your contact details.</p>
+        </div>
+    </div>
+
+    <div class="Conatct-card">
+
+        <div class="Conatct-toolbar">
+            <div>
+                <h5 class="fw-bold mb-1">All Contact Details</h5>
+                <small class="text-muted">View and manage your contacts</small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <div class="Conatct-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="contactSearch" placeholder="Search contact..." />
+                </div>
+
+                <a asp-area="Admin" asp-controller="AdminContacts" asp-action="CreateContact"
+                   class="add-Conatct-btn">
+                    <i class="bi bi-plus-lg"></i> Add Contact
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="Conatct-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%">ID</th>
+                        <th>Phone 1</th>
+                        <th>Phone 2</th>
+                        <th>Email 1</th>
+                        <th>Email 2</th>
+                        <th>Address</th>
+                        <th>Location</th>
+                        <th style="width: 12%">Operations</th>
+                    </tr>
+                </thead>
+
+                <tbody id="contactTableBody">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="contact-row">
+                            <td><span class="Conatct-number">#@item.ContactId</span></td>
+                            <td class="contact-cell contact-phone"><i class="bi bi-telephone"></i>@item.PhoneNumber1</td>
+                            <td class="contact-cell contact-phone"><i class="bi bi-telephone"></i>@item.PhoneNumber2</td>
+                            <td class="contact-cell contact-email"><i class="bi bi-envelope"></i>@item.Email1</td>
+                            <td class="contact-cell contact-email"><i class="bi bi-envelope"></i>@item.Email2</td>
+                            <td class="contact-cell"><i class="bi bi-geo-alt"></i>@item.Address</td>
+                            <td class="contact-cell">
+                                @if (!string.IsNullOrWhiteSpace(item.MapLocation))
+                                {
+                                    <a href="@item.MapLocation" target="_blank" rel="noopener">
+                                        <i class="bi bi-map"></i>Open map
+                                    </a>
+                                }
+                            </td>
+                            <td>
+                                <div class="Conatct-actions">
+                                    <a asp-area="Admin" asp-controller="AdminContacts" asp-action="UpdateContact"
+                                       asp-route-id="@item.ContactId"
+                                       class="action-btn action-edit" title="Edit Contact">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-area="Admin" asp-controller="AdminContacts" asp-action="DeleteContact"
+                                       asp-route-id="@item.ContactId"
+                                       class="action-btn action-delete" title="Delete Contact"
+                                       onclick="return confirm('Are you sure you want to delete this contact?');">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    <tr id="noContactResult" style="display:none;">
+                        <td colspan="8" class="empty-Conatct">
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+                            No matching contacts found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="Conatct-footer">
+            <span>Showing @(Model?.Count ?? 0) contacts</span>
+            <span>Contact Management</span>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("contactSearch");
+        const rows = document.querySelectorAll(".contact-row");
+        const noResult = document.getElementById("noContactResult");
+
+        searchInput.addEventListener("input", function () {
+            const searchValue = this.value.toLocaleLowerCase('tr-TR');
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+                const text = row.textContent.toLocaleLowerCase('tr-TR');
+                const isVisible = text.includes(searchValue);
+                row.style.display = isVisible ? "" : "none";
+                if (isVisible) visibleCount++;
+            });
+
+            noResult.style.display = visibleCount === 0 ? "" : "none";
+        });
+    });
+</script>
+ 

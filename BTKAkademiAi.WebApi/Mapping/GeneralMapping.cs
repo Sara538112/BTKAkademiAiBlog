@@ -4,6 +4,8 @@ using BTKAkademiAi.WebApi.Models;
 using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 using BTKAkademiAi.WebApi.Dtos.TradingVideoDtos;
 using BTKAkademiAi.WebApi.Dtos.CommentDtos;
+using BTKAkademiAi.WebApi.Dtos.ContactDtos;
+
 namespace BTKAkademiAi.WebApi.Mapping
 {
     public class GeneralMapping : Profile
@@ -50,6 +52,12 @@ namespace BTKAkademiAi.WebApi.Mapping
             CreateMap<Comment, CreateCommentDto>().ReverseMap();
             CreateMap<Comment, GetCommentByIdDto>().ReverseMap();
             CreateMap<Comment, UpdateCommentDto>().ReverseMap();
+
+            CreateMap<Contact, ResultContactDto>().ReverseMap();
+            CreateMap<Contact, CreateContactDto>().ReverseMap();
+            CreateMap<Contact, UpdateContactDto>().ReverseMap();
+            CreateMap<Contact, GetContactByIdDto>().ReverseMap();
+
         }
     }
 }

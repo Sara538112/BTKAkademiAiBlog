@@ -1,0 +1,181 @@
+@using BTKAkademiAi.WebUI.Dtos.ContactDtos
+@model UpdateContactDto
+
+@{
+    ViewData["Title"] = "Update Contact";
+    Layout = "~/Views/AdminLayout/Index.cshtml"; // Contacts.cshtml'de kullandığınla aynı yol
+}
+
+<style>
+    .contact-page { padding: 10px 5px 30px; color: #243047; }
+    .contact-header { margin-bottom: 25px; }
+    .contact-header h3 { font-size: 24px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+    .contact-header p { color: #8490a5; font-size: 14px; margin: 0; }
+
+    .contact-form-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(20, 40, 80, .04);
+        max-width: 850px;
+    }
+
+    .form-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 28px; }
+    .form-icon {
+        width: 55px; height: 55px; border-radius: 14px;
+        background: #edf2ff; color: #4361ee;
+        display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .form-heading h5 { font-size: 18px; font-weight: 700; color: #243047; margin-bottom: 5px; }
+    .form-heading p { font-size: 13px; color: #98a2b3; margin: 0; }
+
+    .form-label { font-size: 13px; font-weight: 600; color: #475467; margin-bottom: 9px; }
+
+    .contact-input-wrapper { position: relative; }
+    .contact-input-wrapper i {
+        position: absolute; left: 15px; top: 14px;
+        color: #98a2b3; font-size: 17px;
+    }
+
+    .contact-input {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid #e4e9f0;
+        border-radius: 10px;
+        padding: 10px 15px 10px 43px;
+        font-size: 14px;
+        color: #344054;
+        outline: none;
+        transition: .2s;
+    }
+    .contact-input:focus { border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67, 97, 238, .10); }
+    .contact-input::placeholder { color: #b0b8c5; }
+    textarea.contact-input { resize: vertical; }
+
+    .form-hint { font-size: 12px; color: #98a2b3; margin-top: 9px; }
+
+    .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 25px; }
+
+    .btn-update {
+        background: #4361ee; border: none; color: white;
+        padding: 12px 25px; border-radius: 10px;
+        font-size: 13px; font-weight: 600;
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        transition: .2s;
+    }
+    .btn-update:hover {
+        background: #304bd1; color: white; transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(67, 97, 238, .2);
+    }
+
+    .btn-cancel {
+        background: #f4f5f8; color: #667085;
+        padding: 12px 22px; border-radius: 10px;
+        text-decoration: none; font-size: 13px; font-weight: 600; transition: .2s;
+    }
+    .btn-cancel:hover { background: #e9ebf0; color: #344054; }
+
+    @@media(max-width: 576px) {
+        .contact-form-card { padding: 20px; }
+        .form-actions { flex-direction: column; align-items: stretch; }
+        .form-actions button, .form-actions a { width: 100%; text-align: center; }
+    }
+</style>
+
+<main class="page-content contact-page">
+
+    <div class="contact-header">
+        <h3>Contact Management</h3>
+        <p>Create and organize your contact details.</p>
+    </div>
+
+    <div class="contact-form-card">
+
+        <div class="form-heading">
+            <div class="form-icon"><i class="bi bi-person-lines-fill"></i></div>
+            <div>
+                <h5>Create A New Contact</h5>
+                <p>Add new contact details to your content management system.</p>
+            </div>
+        </div>
+
+        <form method="post" asp-area="Admin" asp-controller="AdminContacts" asp-action="UpdateContact">
+            <input type="hidden" asp-for="ContactId" /> 
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber1" class="form-label">Phone Number 1</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-telephone"></i>
+                        <input asp-for="PhoneNumber1" type="tel" class="contact-input"
+                               placeholder="+90 212 555 00 01" maxlength="20" autocomplete="off" required />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber2" class="form-label">Phone Number 2</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-telephone"></i>
+                        <input asp-for="PhoneNumber2" type="tel" class="contact-input"
+                               placeholder="+90 532 555 00 02" maxlength="20" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Email1" class="form-label">Email 1</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email1" type="email" class="contact-input"
+                               placeholder="info@example.com" maxlength="100" autocomplete="off" required />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Email2" class="form-label">Email 2</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email2" type="email" class="contact-input"
+                               placeholder="support@example.com" maxlength="100" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label">Address</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-geo-alt"></i>
+                        <textarea asp-for="Address" class="contact-input" rows="3"
+                                  placeholder="Enter address..." maxlength="300"></textarea>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="MapLocation" class="form-label">Map Location</label>
+                    <div class="contact-input-wrapper">
+                        <i class="bi bi-map"></i>
+                        <input asp-for="MapLocation" type="url" class="contact-input"
+                               placeholder="https://www.google.com/maps/..." maxlength="500" autocomplete="off" />
+                    </div>
+                    <div class="form-hint">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Paste a Google Maps link (Share → Copy link).
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-update">
+                    <i class="bi bi-plus-lg"></i>
+                    Update Contact
+                </button>
+
+                <a asp-area="Admin" asp-controller="AdminContacts" asp-action="Contacts" class="btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</main>

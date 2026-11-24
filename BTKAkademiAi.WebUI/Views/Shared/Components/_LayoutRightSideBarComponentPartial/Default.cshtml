@@ -1,3 +1,6 @@
+@model List<ResultContactDto>
+
+@foreach(var item in Model){
  <div class="back-offcanvas"></div>
         <div class="back-canvas">
             <div class="close-btn">
@@ -25,7 +28,7 @@
                         </div>
                         <div class="info-content">
                             <h4 class="title">Address</h4>
-                            <em>Atasehir, Istanbul</em>
+                            <em>@item.Address</em>
                         </div>
                     </div>
                     <div class="address-list">
@@ -34,7 +37,8 @@
                         </div>
                         <div class="info-content">
                             <h4 class="title">Email</h4>
-                            <em><a href="mailto:backtheme@gmail.com">backtheme@gmail.com</a></em>
+                            <em><a href="mailto:Email1">@item.Email1</a></em>
+                            <em><a href="mailto:Email2">@item.Email2</a></em>
                         </div>
                      </div>
                     <div class="address-list">
@@ -43,7 +47,8 @@
                         </div>
                         <div class="info-content">
                           <h4 class="title">Phone</h4>
-                          <em>+90 555 444 33 22</em>
+                          <em>@item.PhoneNumber1</em>
+                          <em>@item.PhoneNumber2</em>
                         </div>
                     </div>
                 </div>
@@ -56,3 +61,4 @@
                 </ul>
             </div>
         </div>
+}
