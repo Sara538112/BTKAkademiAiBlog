@@ -8,10 +8,12 @@
                 <div class="toolbar-text">
                     <div class="latest-news-title">LATEST NEWS</div>
                     <div class="latest-news">
-                         @foreach (var item in Model.Where(x => !string.IsNullOrWhiteSpace(x.Description)))
+                        <div class="back-topbar-slider owl-carousel">
+                            @foreach (var item in Model.Where(x => !string.IsNullOrWhiteSpace(x.Description)))
                             {
                                 <div>@item.Description</div>
                             }
+                        </div>
                     </div>
                 </div>
             </div>
