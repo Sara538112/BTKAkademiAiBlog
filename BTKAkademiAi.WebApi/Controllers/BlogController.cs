@@ -59,10 +59,18 @@ namespace BTKAkademiAi.WebApi.Controllers
             return NoContent();
         }
 
-        [HttpGet("{id}")]
-        public IActionResult GetBlog(int id){
-            var blog = _context.Articles.Find(id);
-            return Ok(_mapper.Map<GetArticleDto>(blog));
+       [HttpGet("{id}")]
+        public async Task<IActionResult> GetBlog(int id)
+        {
+            var blog = await _context.Articles
+                .Include(a => a.Category)
+                .Include(a => a.AppUser)
+                .FirstOrDefaultAsync(a => a.ArticleId == id);
+
+            if (blog == null)
+                return NotFound();
+
+            return Ok(_mapper.Map<ResultArticleDto>(blog));
         }
 
         [HttpPut]

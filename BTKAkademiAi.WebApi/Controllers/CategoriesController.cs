@@ -4,6 +4,7 @@ using BTKAkademiAi.WebApi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 
+
 namespace BTKAkademiAi.WebApi.Controllers
 {
     [Route("api/[controller]")]
@@ -70,6 +71,47 @@ namespace BTKAkademiAi.WebApi.Controllers
             _context.Categories.Remove(value);
             await _context.SaveChangesAsync();
             return Ok("Category deleted successfully");
+        }
+
+        [HttpGet("ByCategory/{categoryId}")]
+        public async Task<IActionResult> GetArticlesByCategory(int categoryId)
+        {
+            var values = await _context.Articles
+                .Where(a => a.CategoryId == categoryId)
+                .Select(a => new
+                {
+                    a.ArticleId,
+                    a.Title,
+                    a.CoverImageUrl,
+                    a.MainImageUrl,
+                    a.Content,
+                    a.CreatedDate,
+                    a.CategoryId,
+                    CategoryName = a.Category.categoryName,
+                    a.IsSlider,
+                    AppUserName = a.AppUser != null ? a.AppUser.Name : null,
+                    AppUserSurname = a.AppUser != null ? a.AppUser.Surname : null,
+                    AppUserImageUrl = a.AppUser != null ? a.AppUser.ImageUrl : null
+                })
+                .ToListAsync();
+
+            return Ok(values);
+        }
+
+       [HttpGet("CategoryArticleCounts")]
+        public async Task<IActionResult> GetCategoryArticleCounts()
+        {
+            var values = await _context.Categories
+                .Select(c => new
+                {
+                    CategoryId = c.categoryId,
+                    CategoryName = c.categoryName,
+                    ArticleCount = _context.Articles
+                        .Count(a => a.CategoryId == c.categoryId)
+                })
+                .ToListAsync();
+
+            return Ok(values);
         }
     }
 }

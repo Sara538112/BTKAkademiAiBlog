@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using BTKAkademiAi.WebUI.Dtos.CategoryDtos;
+using BTKAkademiAi.WebUI.Dtos.ArticleDtos;
 using Newtonsoft.Json;
 using System.Linq;
 
@@ -103,5 +104,28 @@ namespace BTKAkademiAi.WebUI.Controllers{
 
         }
 
+        [HttpGet("Category/Articles/{id}")]
+        public async Task<IActionResult> ArticlesByCategory(int id)
+        {
+            var client = _httpClientFactory.CreateClient();
+
+            // Kategori adını göstermek için
+            var catResponse = await client.GetAsync("http://localhost:5035/api/Categories");
+            if (catResponse.IsSuccessStatusCode)
+            {
+                var catContent = await catResponse.Content.ReadAsStringAsync();
+                var cats = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(catContent);
+                ViewBag.CategoryName = cats?.FirstOrDefault(c => c.categoryId == id)?.categoryName;
+            }
+
+            var response = await client.GetAsync($"http://localhost:5035/api/Categories/ByCategory/{id}");
+            if (response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                var articles = JsonConvert.DeserializeObject<List<ResultArticleDto>>(content);
+                return View(articles);
+            }
+            return View(new List<ResultArticleDto>());
+        }
     }
 }

@@ -1,3 +1,4 @@
+@model List<ResultCategoryDto>
 <footer id="back-footer" class="back-footer">
     <div class="footer-top">
         <div class="container">
@@ -23,12 +24,9 @@
                         <h3 class="footer-title">Category</h3>
                         <div class="footer-menu">
                             <ul>
-                                <li><a href="about.html">Technology</a></li>
-                                <li><a href="coureses-grid.html">Fashion</a></li>
-                                <li><a href="#">Life Style</a></li>
-                                <li><a href="#">Travel</a></li>
-                                <li><a href="profile.html">Design</a></li>
-                                <li><a href="contact.html">Politics</a></li>
+                            @foreach(var item in Model){
+                                <li><a href="/Category/Articles/@item.categoryId">@item.categoryName</a></li>
+                            }       
                             </ul>
                         </div>
                     </div>

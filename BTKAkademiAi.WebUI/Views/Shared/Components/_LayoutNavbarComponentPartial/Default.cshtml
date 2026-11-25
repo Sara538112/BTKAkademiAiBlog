@@ -1,3 +1,4 @@
+@model List<ResultCategoryDto>
 <div class="menu-part">
     <div class="container">
         <!--================= Back Menu Start Here =================-->
@@ -37,19 +38,20 @@
                 <div class="back-inner-menus">
                     <ul id="backmenu" class="back-menus back-sub-shadow">
                         <li>
-                         <a href="#">Home</a>
+                         <a href="/Default">Home</a>
                         </li>                                                              
-                        <li> 
-                            <a href="#">Categories</a>
-                            <ul>
-                                <li><a href="politics.html">Art</a></li>
-                                <li><a href="technology.html">Technology</a></li>
-                                <li><a href="health.html">Health</a></li>
-                                <li><a href="travel.html">Travel</a></li>
-                                <li><a href="lifestyle.html">Lifestyle</a></li>
-                                <li><a href="sports.html">Sports</a></li>
-                            </ul>
-                        </li>
+                       <li>
+                        <a href="#">Categories</a>
+                        <ul>
+                            @foreach (var item in Model)
+                            {
+                                <li>
+                                    <a asp-area="" asp-controller="Category" asp-action="Articles"
+                                    asp-route-id="@item.categoryId">@item.categoryName</a>
+                                </li>
+                            }
+                        </ul>
+                    </li>
                         <li><a href="#">Writers</a></li>
                         <li><a href="#">About</a></li>
                         <li><a href="#">Contact</a></li>
