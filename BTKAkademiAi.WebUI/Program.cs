@@ -12,6 +12,8 @@ builder.Services.AddHttpClient("api", client =>
 });
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<OpenAiService>();
+builder.Services.AddSignalR();
+builder.Services.AddHttpClient();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -37,6 +39,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
+    
+app.MapHub<BTKAkademiAi.WebUI.Hubs.ChatHub>("/chathub");
 
 app.Run();
