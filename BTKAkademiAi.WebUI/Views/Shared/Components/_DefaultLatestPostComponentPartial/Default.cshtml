@@ -1,10 +1,98 @@
- @using BTKAkademiAi.WebUI.Dtos.ArticleDtos
- @{
-    var latest = ViewBag.LatestArticle as ResultArticleDto;
-    var latestByCategories = ViewBag.LatestByCategories as List<ResultArticleDto>;
- }
+@using BTKAkademiAi.WebUI.Dtos.ArticleDtos
 
- <div class="back-hero-area back-latest-posts">
+@{
+    var latest = ViewBag.LatestArticle as ResultArticleDto;
+    var latestByCategories = ViewBag.LatestByCategories as List<ResultArticleDto>
+                            ?? new List<ResultArticleDto>();
+}
+
+
+<style>
+.back-latest-posts .col-lg-8 > ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.back-latest-posts .col-lg-8 > ul > li {
+    list-style: none;
+}
+
+.back-latest-posts .col-lg-8 > ul > li .image-area {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.back-latest-posts .col-lg-8 > ul > li .image-area > a:first-child {
+    display: block;
+    width: 100%;
+}
+
+.back-latest-posts .col-lg-8 > ul > li .image-area > a:first-child img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+
+/* Büyük makalenin yazı alanı */
+.back-latest-posts .col-lg-8 > ul > li .back-btm-content {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Sağdaki makale listesi */
+.back-latest-posts .back-hero-bottom {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.back-latest-posts .back-hero-bottom > li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    list-style: none;
+}
+
+/* Sağdaki küçük görseller */
+.back-latest-posts .back-hero-bottom .image-areas {
+    flex: 0 0 145px;
+    width: 145px;
+    height: 95px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.back-latest-posts .back-hero-bottom .image-areas a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.back-latest-posts .back-hero-bottom .image-areas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Sağdaki yazı alanı */
+.back-latest-posts .back-hero-bottom .back-btm-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.back-latest-posts .back-hero-bottom .back-btm-content h3 {
+    margin-top: 5px;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+}
+
+</style>
+<div class="back-hero-area back-latest-posts">
     <div class="container">
         <div class="row">
             <div class="col-md-8">
@@ -12,45 +100,106 @@
                     <h2>Latest Posts</h2>
                 </div>
             </div>
+
             <div class="col-md-4 text-right">
                 <a href="#" class="back-btn">View All</a>
             </div>
         </div>
+
         <div class="row">
             <div class="col-lg-8">
-                <ul>
-                    <li>
-                        <div class="image-area">
-                            <a href="#"><img src="@latest.CoverImageUrl" alt="image"></a>
-                            <div class="back-btm-content">
-                                <a href="#" class="back-cate back-tra">@latest.CategoryName</a>
-                                <h3><a href="#">@latest.Title</a></h3>
-                                <ul>
-                                    <li class="back-author"><span><img src="@latest.AppUserImageUrl" alt="image"></span><a href="#">by @latest.AppUserName @latest.AppUserSurname</a></li>
-                                    <li class="back-date"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>@latest.CreatedDate.ToString("MMMM dd, yyyy")</li>
-                                    <li class="back-comments"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>95 Comments</li>
-                                </ul>
+                @if (latest != null)
+                {
+                    <ul>
+                        <li>
+                            <div class="image-area">
+                                <a href="#">
+                                    <img src="@latest.CoverImageUrl" alt="@latest.Title">
+                                </a>
+
+                                <div class="back-btm-content">
+                                    <a href="#" class="back-cate back-tra">
+                                        @latest.CategoryName
+                                    </a>
+
+                                    <h3>
+                                        <a href="#">@latest.Title</a>
+                                    </h3>
+
+                                    <ul>
+                                        <li class="back-author">
+                                            <span>
+                                                <img src="@latest.AppUserImageUrl" alt="image">
+                                            </span>
+                                            <a href="#">
+                                                by @latest.AppUserName @latest.AppUserSurname
+                                            </a>
+                                        </li>
+
+                                        <li class="back-date">
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                     width="24" height="24"
+                                                     viewBox="0 0 24 24"
+                                                     fill="none" stroke="currentColor"
+                                                     stroke-width="2"
+                                                     stroke-linecap="round"
+                                                     stroke-linejoin="round"
+                                                     class="feather feather-clock">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 6 16 14"></polyline>
+                                                </svg>
+                                            </span>
+                                            @latest.CreatedDate.ToString("MMMM dd, yyyy")
+                                        </li>
+
+                                        <li class="back-comments">
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                     width="24" height="24"
+                                                     viewBox="0 0 24 24"
+                                                     fill="none" stroke="currentColor"
+                                                     stroke-width="2"
+                                                     stroke-linecap="round"
+                                                     stroke-linejoin="round"
+                                                     class="feather feather-message-square">
+                                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                                </svg>
+                                            </span>
+                                            95 Comments
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
-                        </div> 
-                    </li>
-                </ul>
+                        </li>
+                    </ul>
+                }
             </div>
-            <div class="col-lg-4 md-mt-40"> 
+
+            <div class="col-lg-4 md-mt-40">
                 <ul class="back-hero-bottom">
-                    @foreach(var item in latestByCategories)
+                    @foreach (var item in latestByCategories)
                     {
                         <li>
                             <div class="image-areas">
-                                <a href="#"><img src="@item.CoverImageUrl" alt="image"></a>                                
+                                <a href="#">
+                                    <img src="@item.CoverImageUrl" alt="@item.Title">
+                                </a>
                             </div>
+
                             <div class="back-btm-content">
-                                <a href="#" class="back-cates">@item.CategoryName</a>
-                                <h3><a href="#">@item.Title</a></h3>                                        
-                            </div> 
+                                <a href="#" class="back-cates">
+                                    @item.CategoryName
+                                </a>
+
+                                <h3>
+                                    <a href="#">@item.Title</a>
+                                </h3>
+                            </div>
                         </li>
                     }
-                </ul>                           
+                </ul>
             </div>
-        </div>                         
+        </div>
     </div>
 </div>

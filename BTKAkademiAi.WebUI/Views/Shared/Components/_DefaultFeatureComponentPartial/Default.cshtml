@@ -1,23 +1,75 @@
 @model List<ResultArticleDto>
 
-<div class="col-lg-6 back-hero-right" style="display: flex; flex-direction: column; gap: 20px;">
-    @foreach (var item in Model){
-        <div class="row back-pl-6">
+<style>
+    /* Sadece boyutları değiştiriyoruz, şablonun yapısı aynı kalıyor */
+    .back-hero-right .hero-card-wrap { margin-bottom: 12px; }
+    .back-hero-right .hero-card-wrap .image-area {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        background: #1b1b1b;               /* resim yoksa koyu zemin */
+    }
+    .back-hero-right .hero-card-wrap .image-area > a {
+        display: block; width: 100%; height: 100%;
+    }
+    .back-hero-right .hero-card-wrap .image-area > a img {
+        width: 100%; height: 100%;
+        object-fit: cover; display: block;
+    }
+    .back-hero-right .hero-card-wrap .back-btm-content {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 10px 18px;
+        background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0));
+    }
+    .back-hero-right .hero-card-wrap .back-btm-content h3 {
+        font-size: 14px; line-height: 1.3; margin: 6px 0;
+        display: -webkit-box; -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical; overflow: hidden;
+    }
+    /* Beyaz yazı (kategori etiketi hariç) */
+    .back-hero-right .hero-card-wrap .back-btm-content h3 a,
+    .back-hero-right .hero-card-wrap .back-btm-content ul li,
+    .back-hero-right .hero-card-wrap .back-btm-content ul li a { color: #fff; }
+    /* Yazar / tarih yan yana */
+    .back-hero-right .hero-card-wrap .back-btm-content ul { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .back-hero-right .hero-card-wrap .back-btm-content ul li { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .back-hero-right .hero-card-wrap .back-author img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .back-hero-right .hero-card-wrap .back-date svg { width: 16px; height: 16px; }
+    @@media (max-width: 991px) {
+        .back-hero-right .hero-card-wrap .image-area { height: 220px; }
+    }
+</style>
+
+<div class="col-lg-6 back-hero-right">
+    @foreach (var item in Model.Take(3))
+    {
+        <div class="row back-pl-6 hero-card-wrap">
             <div class="col-lg-12">
                 <ul>
                     <li>
                         <div class="image-area">
-                            <a href="#"><img src="@item.CoverImageUrl" alt="image" style="width: 400px; height: 400px; object-fit: cover; flex-shrink: 0;"></a>
+                            <a asp-controller="Article" asp-action="Detail" asp-route-id="@item.ArticleId">
+                                @if (!string.IsNullOrWhiteSpace(item.CoverImageUrl))
+                                {
+                                    <img src="@item.CoverImageUrl" alt="@item.Title">
+                                }
+                            </a>
                             <div class="back-btm-content">
-                                <a href="#" class="back-cate back-poli">@item.CategoryName</a>
-                                <h3><a href="#">@item.Title</a></h3>
-                                <ul> 
-                                    <li class="back-author"><span><img src="@item.AppUserImageUrl" alt="image"></span><a href="#">by @item.AppUserName @item.AppUserSurname</a></li>
-                                    <li class="back-date"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>@item.CreatedDate.ToString("MMMM dd, yyyy")</li>
-                                    <li class="back-comments"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>Comments</li>
+                                <a asp-controller="Category" asp-action="Articles" asp-route-id="@item.CategoryId"
+                                   class="back-cate back-poli">@item.CategoryName</a>
+                                <h3><a asp-controller="Article" asp-action="Detail" asp-route-id="@item.ArticleId">@item.Title</a></h3>
+                                <ul>
+                                    <li class="back-author">
+                                        @if (!string.IsNullOrWhiteSpace(item.AppUserImageUrl))
+                                        {
+                                            <span><img src="@item.AppUserImageUrl" alt=""></span>
+                                        }
+                                        <a href="#">by @item.AppUserName @item.AppUserSurname</a>
+                                    </li>
+                                    <li class="back-date"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>@item.CreatedDate.ToString("MMM dd, yyyy")</li>
                                 </ul>
                             </div>
-                        </div> 
+                        </div>
                     </li>
                 </ul>
             </div>

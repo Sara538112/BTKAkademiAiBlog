@@ -1,0 +1,345 @@
+
+@model ResultAboutDto
+@{
+    ViewData["Title"] = "Hakkımızda";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container text-center">
+        <span class="about-label">BİZ KİMİZ?</span>
+        <h1>Bilginin Gücünü <br /> Birlikte Keşfediyoruz</h1>
+        <p>
+            Teknoloji, yapay zeka, yazılım ve daha fazlası...
+            Merak eden, araştıran ve öğrendiklerini paylaşmak isteyen
+            herkes için bir araya geldik.
+        </p>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="container py-5">
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72"
+                 class="img-fluid story-image"
+                 alt="Blog ekibimizin çalışma ortamı" />
+        </div>
+
+        <div class="col-lg-6">
+            <span class="about-label">HİKAYEMİZ</span>
+
+            <h2 class="section-title">
+                Küçük Bir Fikirle Başlayan Büyük Bir Yolculuk
+            </h2>
+
+            <p>
+                Her şey 2023 yılında bilgiye olan merakımızı
+                paylaşma fikriyle başladı.
+            </p>
+
+            <p>
+                Dijital dünyanın hızla geliştiği bu dönemde,
+                doğru ve anlaşılır bilgiye ulaşmanın ne kadar
+                önemli olduğunu fark ettik. İnsanların yalnızca
+                bilgi tüketmesini değil, aynı zamanda yeni şeyler
+                öğrenmesini ve kendilerini geliştirmesini istedik.
+            </p>
+
+            <p>
+                Bu düşünceyle blog platformumuzu hayata geçirdik.
+                Yazılım, teknoloji, yapay zeka ve dijital dünyaya
+                dair içerikler üreterek bilgi paylaşımını herkes
+                için daha erişilebilir hale getirmeyi amaçladık.
+            </p>
+
+            <p>
+                Bugün ise farklı konularda araştıran, üreten ve
+                deneyimlerini paylaşan yazarlarımızla yolculuğumuza
+                devam ediyoruz.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-section py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="mission-card h-100">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <h3>Misyonumuz</h3>
+
+                    <p>
+                        Bilgiyi herkes için erişilebilir hale getirmek,
+                        güncel ve faydalı içerikler sunmak ve
+                        okuyucularımızın kişisel ve profesyonel
+                        gelişimlerine katkıda bulunmak.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mission-card h-100">
+                    <div class="mission-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+
+                    <h3>Vizyonumuz</h3>
+
+                    <p>
+                        Teknoloji ve dijital içerik alanında güvenilir
+                        bir bilgi paylaşım platformu olmak ve
+                        öğrenmeyi sürekli bir yolculuğa dönüştürmek.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <span class="about-label">EKİBİMİZ</span>
+        <h2 class="section-title">Yazarlarımızla Tanışın</h2>
+        <p class="text-muted">
+            Bilgi ve deneyimlerini sizlerle paylaşan ekibimiz.
+        </p>
+    </div>
+
+    @if (Model.Writers != null && Model.Writers.Any()) 
+   {
+        <div class="writer-slider">
+
+            @foreach (var writer in Model.Writers)
+            {
+                <div class="writer-slide">
+                    <div class="writer-card">
+
+                        <img src="@writer.ImageUrl"
+                             alt="@writer.Name @writer.Surname"
+                             onerror="this.src='/images/default-user.png'" />
+
+                        <h4>@writer.Name @writer.Surname</h4>
+
+                        <span class="writer-title">
+                            @writer.Title
+                        </span>
+
+                        <p>@writer.Description</p>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <p class="text-center text-muted">
+            Henüz ekip üyemiz bulunmuyor.
+        </p>
+    }
+
+</section>
+
+<!-- Statistics -->
+<section class="statistics-section py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2>Birlikte Büyüyoruz</h2>
+            <p>Bilgi paylaşım yolculuğumuzdan bazı rakamlar.</p>
+        </div>
+
+        <div class="row text-center g-4">
+
+            <div class="col-6 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-newspaper"></i>
+                    <h2>@Model.ArticleCount</h2>
+                    <p>Yayınlanan Makale</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-layer-group"></i>
+                    <h2>@Model.CategoryCount</h2>
+                    <p>İçerik Kategorisi</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+
+    .about-hero {
+        background: linear-gradient(135deg, #172554, #4361ee);
+        padding: 100px 20px;
+        color: white;
+    }
+
+    .about-label {
+        color: #4361ee;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .about-hero .about-label {
+        color: #c7d2fe;
+    }
+
+    .about-hero h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 800;
+        margin: 20px 0;
+    }
+
+    .about-hero p {
+        max-width: 650px;
+        margin: auto;
+        color: #e0e7ff;
+        line-height: 1.8;
+    }
+
+    .story-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 18px;
+    }
+
+    .section-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 15px 0 20px;
+    }
+
+    .mission-section {
+        background: #f7f8fc;
+    }
+
+    .mission-card {
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 5px 25px rgba(0,0,0,.04);
+    }
+
+    .mission-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        background: #eef0ff;
+        color: #4361ee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .mission-card h3 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .mission-card p {
+        color: #6b7280;
+        line-height: 1.8;
+    }
+
+    .writer-slider {
+        display: flex;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 15px 5px 25px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+    }
+
+    .writer-slide {
+        flex: 0 0 280px;
+        scroll-snap-align: start;
+    }
+
+    .writer-card {
+        height: 100%;
+        text-align: center;
+        padding: 30px 22px;
+        border-radius: 17px;
+        border: 1px solid #eee;
+        background: white;
+        transition: .3s;
+    }
+
+    .writer-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    .writer-card img {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .writer-card h4 {
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .writer-title {
+        color: #4361ee;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .writer-card p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 15px;
+    }
+
+    .statistics-section {
+        background: #172554;
+        color: white;
+    }
+
+    .statistics-section p {
+        color: #cbd5e1;
+    }
+
+    .stat-item i {
+        font-size: 30px;
+        color: #93a5ff;
+    }
+
+    .stat-item h2 {
+        font-size: 42px;
+        font-weight: 800;
+        margin: 15px 0 5px;
+    }
+
+    .stat-item p {
+        font-size: 15px;
+    }
+
+</style>

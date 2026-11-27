@@ -1,0 +1,259 @@
+@using BTKAkademiAi.WebUI.Dtos.MessageDtos
+@model List<ResultMessageDto>
+
+@{
+    ViewData["Title"] = "Visitor Messages";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="page-content Visitor-page">
+
+    <div class="Visitor-header">
+        <div>
+            <h3>Visitor Messages</h3>
+            <p>Manage messages sent by website visitors.</p>
+        </div>
+    </div>
+
+    <div class="Visitor-card">
+
+        <div class="Visitor-toolbar">
+            <div>
+                <h5 class="fw-bold mb-1">All Visitor Messages</h5>
+                <small class="text-muted">View and manage incoming messages.</small>
+            </div>
+
+            <div class="Visitor-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="visitorSearch"
+                       placeholder="Search messages..." />
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="Visitor-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Sender</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr class="visitor-row">
+                                <td>#@item.VisitorMessageId</td>
+                                <td>@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.PhoneNumber</td>
+                                <td>@item.Subject</td>
+                                <td>@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                               <td>
+                                    <form asp-area="Admin"
+                                        asp-controller="AdminVisitorMessage"
+                                        asp-action="UpdateReadStatus"
+                                        method="post">
+
+                                        <input type="hidden" name="id" value="@item.VisitorMessageId" />
+
+                                        <input type="hidden" name="isRead" value="@(!item.IsRead ? "true" : "false")" />
+
+                                        <input type="checkbox"
+                                            class="visitor-read-checkbox"
+                                            checked="@item.IsRead"
+                                            onchange="this.form.submit()"
+                                            title="Mark as read" />
+
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="empty-visitor">
+                                No visitor messages found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="Visitor-footer">
+            <span>Showing @(Model?.Count ?? 0) messages</span>
+            <span>Visitor Message Management</span>
+        </div>
+
+    </div>
+</main>
+
+<style>
+    .Visitor-page {
+        padding: 10px 5px 30px;
+        color: #243047;
+    }
+
+    .Visitor-header {
+        margin-bottom: 25px;
+    }
+
+    .Visitor-header h3 {
+        font-weight: 700;
+        font-size: 24px;
+        color: #1e293b;
+    }
+
+    .Visitor-header p {
+        color: #8490a5;
+        font-size: 14px;
+    }
+
+    .Visitor-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(20,40,80,.04);
+    }
+
+    .Visitor-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .Visitor-search {
+        position: relative;
+        width: 280px;
+    }
+
+    .Visitor-search i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #98a2b3;
+    }
+
+    .Visitor-search input {
+        width: 100%;
+        border: 1px solid #e6eaf0;
+        border-radius: 10px;
+        padding: 11px 15px 11px 42px;
+        outline: none;
+    }
+
+    .Visitor-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .Visitor-table thead th {
+        background: #f7f8fc;
+        color: #8490a5;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 15px 18px;
+        white-space: nowrap;
+    }
+
+    .Visitor-table tbody td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #f0f2f6;
+        font-size: 13px;
+        color: #526078;
+    }
+
+    .Visitor-table tbody tr:hover {
+        background: #fafbff;
+    }
+
+    .visitor-status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-read {
+        background: #e8f8ef;
+        color: #239653;
+    }
+
+    .status-unread {
+        background: #fff5df;
+        color: #d99a20;
+    }
+
+    .Visitor-footer {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 20px;
+        color: #98a2b3;
+        font-size: 12px;
+    }
+
+    .empty-visitor {
+        text-align: center;
+        padding: 35px !important;
+    }
+    .visitor-read-checkbox {
+    width: 21px;
+    height: 21px;
+    cursor: pointer;
+    accent-color: #239653;
+    vertical-align: middle;
+}
+
+.visitor-read-checkbox:checked {
+    accent-color: #239653;
+}
+
+    @@media(max-width:768px) {
+        .Visitor-card {
+            padding: 15px;
+        }
+
+        .Visitor-table {
+            min-width: 750px;
+        }
+
+        .Visitor-search {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("visitorSearch");
+        const rows = document.querySelectorAll(".visitor-row");
+
+        searchInput.addEventListener("input", function () {
+            const value = this.value.toLocaleLowerCase("tr-TR");
+
+            rows.forEach(function (row) {
+                row.style.display =
+                    row.textContent.toLocaleLowerCase("tr-TR").includes(value)
+                        ? ""
+                        : "none";
+            });
+        });
+    });
+</script>

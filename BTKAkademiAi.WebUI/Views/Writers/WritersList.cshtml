@@ -1,0 +1,88 @@
+
+@model List<ResultUserDto>
+
+@{
+    ViewData["Title"] = "Yazarlarımız";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold mt-2">Yazarlarımız</h1>
+        <p class="text-muted">
+            Blogumuzda bilgi ve deneyimlerini paylaşan yazarlarımızla tanışın.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var writer in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 writer-card">
+
+                        <div class="card-body text-center p-4">
+
+                            <img src="@writer.ImageUrl"
+                                 alt="@writer.Name @writer.Surname"
+                                 class="writer-image mb-3"
+                                 onerror="this.src='/images/default-user.png'" />
+
+                            <h4 class="fw-bold mb-1">
+                                @writer.Name @writer.Surname
+                            </h4>
+
+                            <h6 class="text-primary mb-3">
+                                @writer.Title
+                            </h6>
+
+                            <p class="text-muted writer-description">
+                                @writer.Description
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p class="text-muted">Henüz kayıtlı yazar bulunmuyor.</p>
+            </div>
+        }
+
+    </div>
+</div>
+
+<style>
+    .writer-card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .writer-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.10) !important;
+    }
+    .fw-bold {
+         font-size: 20px;
+    }
+    .writer-image {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #f1f1f1;
+    }
+
+    .writer-description {
+        font-size: 14px;
+        line-height: 1.7;
+        min-height: 70px;
+    }
+</style>

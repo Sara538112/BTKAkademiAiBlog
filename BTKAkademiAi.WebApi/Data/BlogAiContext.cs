@@ -20,6 +20,7 @@ namespace BTKAkademiAi.WebApi.Data
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Contact> Contacts { get; set; }
         public DbSet<SliderCarousel> SlidersCarousel { get; set; }
+        public DbSet<VisitorMessage> VisitorMessages { get; set; }
 
 
     }

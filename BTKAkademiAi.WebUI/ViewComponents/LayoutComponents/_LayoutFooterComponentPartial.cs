@@ -14,15 +14,19 @@ public class _LayoutFooterComponentPartial : ViewComponent
     public async Task<IViewComponentResult> InvokeAsync()
     {
         var client = _httpClientFactory.CreateClient();
-            var responseMassage = await client.GetAsync("http://localhost:5035/api/Categories");
-            if(responseMassage.IsSuccessStatusCode)
-            {
-                var jsonData = await responseMassage.Content.ReadAsStringAsync();
-                var values = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(jsonData);
-                //json -> data = deserialize 
-                //data -> json -> serialize
-                return View(values);
-            }
-            return View();
+
+        var responseMessage = await client.GetAsync(
+            "http://localhost:5035/api/Categories");
+
+        if (responseMessage.IsSuccessStatusCode)
+        {
+            var jsonData = await responseMessage.Content.ReadAsStringAsync();
+
+            var values = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(jsonData);
+
+            return View(values ?? new List<ResultCategoryDto>());
+        }
+
+        return View(new List<ResultCategoryDto>());
     }
 }
