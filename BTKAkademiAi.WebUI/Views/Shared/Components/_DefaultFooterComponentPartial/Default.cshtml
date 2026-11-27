@@ -1,4 +1,113 @@
 @model List<ResultArticleDto>
+<style>
+    .back-footer-top-slider .image-area {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    }
+
+    .back-footer-top-slider .image-area > a {
+        display: block;
+        height: 100%;
+    }
+
+    .back-footer-top-slider .image-area > a img {
+        width: 100%;
+        height: 100% !important;
+        object-fit: cover;
+    }
+
+    /* Okunabilirlik için alttan yukarı koyu gradient */
+    .back-footer-top-slider .image-area::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top,
+            rgba(0, 0, 0, .85) 0%,
+            rgba(0, 0, 0, .45) 55%,
+            rgba(0, 0, 0, .1) 100%);
+        pointer-events: none;
+    }
+
+    /* İçerik gradient'in üstünde dursun */
+    .back-footer-top-slider .back-btm-content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0 18px 16px !important;
+        z-index: 2;
+    }
+
+    /* Kategori etiketi */
+    .back-footer-top-slider .back-btm-content .back-cate {
+        font-size: 11px !important;
+        padding: 4px 10px !important;
+        margin-bottom: 8px;
+        display: inline-block;
+    }
+
+    /* Başlık: küçük, 2 satırla sınırlı */
+    .back-footer-top-slider .back-btm-content h3 {
+        margin: 0 0 10px !important;
+        font-size: 17px !important;
+        line-height: 1.35 !important;
+    }
+
+    .back-footer-top-slider .back-btm-content h3 a {
+        color: #fff !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+    }
+
+    /* Yazar + tarih: yan yana, aralarında boşluk */
+    .back-footer-top-slider .back-btm-content ul {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 16px;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    .back-footer-top-slider .back-btm-content ul li {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+        color: #e5e7eb !important;
+    }
+
+    .back-footer-top-slider .back-btm-content ul li a {
+        color: #e5e7eb !important;
+        font-size: 12px !important;
+    }
+
+    .back-footer-top-slider .back-btm-content ul li span {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .back-footer-top-slider .back-btm-content .back-author img {
+        width: 24px !important;
+        height: 24px !important;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .back-footer-top-slider .back-btm-content .back-date svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+
+</style>
 <div class="back-hero-area footer-top-area">                
     <ul class="back-footer-top-slider owl-carousel">
         @foreach(var item in Model){

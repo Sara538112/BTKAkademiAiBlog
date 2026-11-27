@@ -1,48 +1,70 @@
 @model List<ResultArticleDto>
 <style>
-.blog-intro {
-    margin-top: 30px;
-    padding: 30px 35px;
-    background: #f8f9fa;
-    border-left: 4px solid #008fd3;
-}
+    .blog-intro {
+        margin-top: 30px;
+        padding: 30px 35px;
+        background: #f8f9fa;
+        border-left: 4px solid #008fd3;
+    }
 
-.blog-intro-content .intro-subtitle {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #008fd3;
-    margin-bottom: 12px;
-}
+    .blog-intro-content .intro-subtitle {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #008fd3;
+        margin-bottom: 12px;
+    }
 
-.blog-intro-content h2 {
-    font-size: 28px;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: 15px;
-}
+    .blog-intro-content h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 15px;
+    }
 
-.blog-intro-content p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #666;
-    margin-bottom: 20px;
-}
+    .blog-intro-content p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #666;
+        margin-bottom: 20px;
+    }
 
-.blog-intro-content .intro-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    color: #008fd3;
-    text-decoration: none;
-    transition: 0.3s;
-}
+    .blog-intro-content .intro-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #008fd3;
+        text-decoration: none;
+        transition: 0.3s;
+    }
 
-.blog-intro-content .intro-link:hover {
-    color: #222;
-}
+    .blog-intro-content .intro-link:hover {
+        color: #222;
+    }
+
+        /* Blog Tanıtım Alanı - Gece Modu */
+    html.back-dark .blog-intro {
+        background: #1e293b;
+    }
+
+    html.back-dark .blog-intro-content h2 {
+        color: #ffffff;
+    }
+
+    html.back-dark .blog-intro-content p {
+        color: #cbd5e1;
+    }
+
+    html.back-dark .blog-intro-content .intro-subtitle,
+    html.back-dark .blog-intro-content .intro-link {
+        color: #a5b4fc;
+    }
+
+    html.back-dark .blog-intro-content .intro-link:hover {
+        color: #ffffff;
+    }
 </style>
 
 <div class="col-lg-6">

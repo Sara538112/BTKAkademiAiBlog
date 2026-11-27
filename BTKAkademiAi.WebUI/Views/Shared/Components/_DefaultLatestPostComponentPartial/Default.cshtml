@@ -119,7 +119,7 @@
 
                                 <div class="back-btm-content">
                                     <a href="#" class="back-cate back-tra">
-                                        @latest.CategoryName
+                                 @(string.IsNullOrWhiteSpace(latest.CategoryName) ? "Genel" : latest.CategoryName)
                                     </a>
 
                                     <h3>

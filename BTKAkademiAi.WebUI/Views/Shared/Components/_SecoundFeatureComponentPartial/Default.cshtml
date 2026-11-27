@@ -4,51 +4,143 @@
 @{
 var randomArticles = ViewBag.RandomByCategories as List<ResultArticleDto> ?? new List<ResultArticleDto>(); 
 var categories = ViewBag.CategoryCounts as List<ResultCategoryArticleCountDto> ?? new List<ResultCategoryArticleCountDto>();}
+
 <style>
-.back-category-area {
+        /* Kategori listesi */
+    .back-category-area {
     list-style: none !important;
     padding: 0 !important;
     margin: 0 !important;
-}
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100% !important;
+    max-width: none !important;
+    }
 
-.back-category-area li {
-    margin: 0 0 10px 0 !important;
-    padding: 0 !important;
-    position: relative !important;
-}
+    /* Her kategori: temanın sabit yükseklik/taşma kurallarını sıfırla */
+    .back-category-area li {
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+        height: auto !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        float: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        background: none !important;
+        max-width: none !important;
+        flex: none !important;
+    }
 
-.back-category-area li a {
-    display: block !important;
-    text-decoration: none !important;
-    color: #111 !important;
-}
+    .back-category-area li > div {
+        position: static !important;
+        height: auto !important;
+        width: 100% !important;
+    }
 
-.back-category-area li a span {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    color: #111 !important;
-    font-size: 22px !important;
-    line-height: 1.4 !important;
-    position: static !important;
-    transform: none !important;
-    opacity: 1 !important;
-}
+    /* Temanın olası süs elemanlarını kapat */
+    .back-category-area li::before,
+    .back-category-area li::after,
+    .back-category-area li a::before,
+    .back-category-area li a::after {
+        content: none !important;
+        display: none !important;
+    }
 
-.back-category-area li a span em {
-    position: static !important;
-    display: inline-block !important;
-    font-style: normal !important;
-    font-size: 20px !important;
-    font-weight: 600 !important;
-    color: #111 !important;
-    transform: none !important;
-    opacity: 1 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
+    /* Kart */
+    .back-category-area li a {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        text-decoration: none !important;
+        color: #344054 !important;
+        background: #f7f8fc;
+        border: 1px solid #edf0f5;
+        border-radius: 10px;
+        padding: 10px 12px !important;
+        transition: all .25s ease;
+    }
 
+    /* Ad (solda) + sayı (sağda) */
+    .back-category-area li a span {
+        display: flex !important;
+        flex-direction: row-reverse;      /* <em> ilk yazıldığı için sağa alır */
+        align-items: center !important;
+        justify-content: space-between !important;
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        height: auto !important;
+        color: #344054 !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1.4 !important;
+        text-transform: none;
+        gap: 8px;
+        word-break: break-word;
+    }
+
+    /* Makale sayısı */
+    .back-category-area li a span em {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 26px;
+        height: 26px;
+        font-style: normal !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: #4361ee !important;
+        background: #e9edff;
+        border-radius: 50%;
+        transform: none !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+        padding: 0 5px !important;
+    }
+
+    /* Hover */
+    .back-category-area li a:hover {
+        background: #eef1ff;
+        border-color: #cbd3ff;
+        transform: translateX(4px);
+    }
+
+    .back-category-area li a:hover span {
+        color: #4361ee !important;
+    }
+
+    /* ===== Gece modu (html.back-dark) ===== */
+    html.back-dark .back-category-area li a {
+        background: #1e293b;
+        border-color: #334155;
+    }
+
+    html.back-dark .back-category-area li a span {
+        color: #e2e8f0 !important;
+    }
+
+    html.back-dark .back-category-area li a span em {
+        color: #a5b4fc !important;
+        background: #35416b;
+    }
+
+    html.back-dark .back-category-area li a:hover {
+        background: #293750;
+        border-color: #6378c9;
+    }
+
+    html.back-dark .back-category-area li a:hover span {
+        color: #a5b4fc !important;
+    }
 </style>
+
+
 <div class="back-hero-area back-latest-posts back-whats-posts back-feature-posts">
     <div class="container">                    
         <div class="row">
