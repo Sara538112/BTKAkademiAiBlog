@@ -1,11 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-namespace BTKAkademiAi.WebUI.ViewComponents.BlogDetailComponents
+using BTKAkademiAi.WebUI.Dtos.CommentDtos;
+
+public class _BlogDetailReplyComponentPartial : ViewComponent
 {
-    public class _BlogDetailReplyComponentPartial : ViewComponent
+    public IViewComponentResult Invoke(int id)
     {
-        public IViewComponentResult Invoke()
-        {
-            return View();
-        }
+        return View(new AddVisitorCommentDto { ArticleId = id });
     }
 }

@@ -53,7 +53,7 @@ namespace BTKAkademiAi.WebApi.Controllers
         {
             var value = await _context.Categories.FindAsync(id);
             if (value == null)
-            {
+            { 
                 return NotFound();
             }
             _context.Entry(value).CurrentValues.SetValues(category);
@@ -112,6 +112,19 @@ namespace BTKAkademiAi.WebApi.Controllers
                 .ToListAsync();
 
             return Ok(values);
+        }
+
+        [HttpGet("id")]
+        public async Task<ActionResult<Category>> GetSomeCategories()
+        {
+            var category = await _context.Categories.Take(3).ToListAsync();
+
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(category);
         }
     }
 }

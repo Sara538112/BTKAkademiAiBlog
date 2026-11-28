@@ -1,17 +1,20 @@
+@model ResultArticleDto
+
 <div class="back-breadcrumbs">
     <div class="breadcrumbs-wrap">
         <div class="breadcrumbs-inner">
             <div class="container">
                 <div class="breadcrumbs-text">
-                    <h1 class="breadcrumbs-title"> Blog </h1>
+                    <h1 class="breadcrumbs-title">@Model.Title</h1>
                     <div class="back-nav">
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li> Blogs </li>
+                            <li><a asp-controller="Default" asp-action="Index">Home</a></li>
+                            <li>Blogs</li>
+                            <li>@Model.Title</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
-    </div>                
+    </div>
 </div>

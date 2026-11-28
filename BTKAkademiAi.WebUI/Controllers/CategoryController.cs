@@ -7,7 +7,7 @@ using System.Linq;
 namespace BTKAkademiAi.WebUI.Controllers{
     public class CategoryController : Controller
     {
-
+ 
         private readonly IHttpClientFactory _httpClientFactory;
 
         public CategoryController(IHttpClientFactory httpClientFactory)
@@ -127,5 +127,19 @@ namespace BTKAkademiAi.WebUI.Controllers{
             }
             return View(new List<ResultArticleDto>());
         }
+
+          [HttpGet]
+        public async Task<IActionResult> GetSomeCategories(int id)
+        {var client = _httpClientFactory.CreateClient();
+            var response = await client.GetAsync($"http://localhost:5035/api/Categories?id={id}");
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "Kategori silinemedi. Bağlı videolar olabilir.";
+            }
+
+            return RedirectToAction("Category");
+            
+        }
+
     }
 }

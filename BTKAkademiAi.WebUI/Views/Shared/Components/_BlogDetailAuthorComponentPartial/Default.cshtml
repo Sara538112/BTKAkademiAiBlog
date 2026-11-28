@@ -1,10 +1,74 @@
- <a href="#" class="post-author">
+@model ResultArticleDto
+
+<a href="#" class="post-author my-author-box">
     <div class="avatar">
-        <img src="/template/assets/images/single-blog/1.jpg" alt=""> 
+        <img src="@Model.AppUserImageUrl" alt="@Model.AppUserName @Model.AppUserSurname">
     </div>
     <div class="info">
-        <h4 class="name">Sara Mening</h4>                                                
-        <p>Only a quid bum bag cheeky bugger geeza car boot what a load of rubbish super burke tomfoolery up the kyver plastered.</p>
-        <span class="designation">All stories by : Sara Mening</span>
+        <h4 class="name">@Model.AppUserName @Model.AppUserSurname</h4>
+        <span class="designation">All stories by : @Model.AppUserName @Model.AppUserSurname</span>
     </div>
-</a> 
+</a>
+
+<style>
+    /* ---------- Ortak yapı ---------- */
+    a.post-author.my-author-box {
+        display: flex !important;
+        align-items: center !important;
+        gap: 16px !important;
+        padding: 16px 20px !important;
+        margin: 20px 0 !important;
+        width: 100% !important;
+        border-radius: 6px !important;
+        border: 1px solid #e5e7eb !important;
+        background: #f8f8f8 !important;
+        text-decoration: none !important;
+    }
+
+    a.post-author.my-author-box .avatar {
+        flex: 0 0 70px !important;
+        width: 70px !important;
+        height: 70px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    a.post-author.my-author-box .avatar img {
+        width: 70px !important;
+        height: 70px !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+        display: block !important;
+    }
+
+    a.post-author.my-author-box .info {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    a.post-author.my-author-box .info .name {
+        margin: 0 0 4px !important;
+        font-size: 20px !important;
+        line-height: 1.2 !important;
+        color: #0b8bd1 !important;
+    }
+
+    a.post-author.my-author-box .info .designation {
+        font-size: 14px !important;
+        color: #222 !important;
+    }
+
+    /* ---------- Dark mod ---------- */
+    html.back-dark a.post-author.my-author-box {
+        background: #161616 !important;
+        border-color: #2a2a2a !important;
+    }
+
+    html.back-dark a.post-author.my-author-box .info .name {
+        color: #3bb0f0 !important;
+    }
+
+    html.back-dark a.post-author.my-author-box .info .designation {
+        color: #d4d4d4 !important;
+    }
+</style>

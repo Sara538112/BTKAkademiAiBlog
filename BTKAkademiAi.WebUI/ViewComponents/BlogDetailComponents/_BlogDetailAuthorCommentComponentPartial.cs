@@ -1,11 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
-namespace BTKAkademiAi.WebUI.ViewComponents.BlogDetailComponents
+using BTKAkademiAi.WebUI.Dtos.CommentDtos;
+using Newtonsoft.Json;
+
+public class _BlogDetailAuthorCommentComponentPartial : ViewComponent
 {
-    public class _BlogDetailAuthorCommentComponentPartial : ViewComponent
+    private readonly IHttpClientFactory _httpClientFactory;
+
+    public _BlogDetailAuthorCommentComponentPartial(IHttpClientFactory httpClientFactory)
     {
-        public IViewComponentResult Invoke()
+        _httpClientFactory = httpClientFactory;
+    }
+
+    public async Task<IViewComponentResult> InvokeAsync(int id)
+    {
+        var client = _httpClientFactory.CreateClient();
+        var response = await client.GetAsync("http://localhost:5035/api/Comment/CommentWithArticleAndAuthor");
+
+        if (response.IsSuccessStatusCode)
         {
-            return View();
+            var json = await response.Content.ReadAsStringAsync();
+            var comments = JsonConvert.DeserializeObject<List<CommentWithArticleAndAuthorDto>>(json);
+
+            var filtered = comments?.Where(c => c.ArticleId == id).ToList()
+                        ?? new List<CommentWithArticleAndAuthorDto>();
+
+            return View(filtered);
         }
+
+        return View(new List<CommentWithArticleAndAuthorDto>());
     }
 }

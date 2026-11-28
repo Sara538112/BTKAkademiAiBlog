@@ -1,40 +1,78 @@
-<div class="back-blog-form">                                            
-<div id="blog-form" class="blog-form">
-    <div class="back-title back-small-title">
-        <h2>Leave a Reply</h2>
+@model AddVisitorCommentDto
+
+<div class="back-blog-form">
+    <div id="blog-form" class="blog-form">
+        <div class="back-title back-small-title">
+            <h2>Leave a Reply</h2>
+        </div>
+
+        <form asp-controller="Comment" asp-action="PostVisitorComment" method="post">
+            <input type="hidden" asp-for="ArticleId" />
+
+            <div class="row">
+
+                <!-- Rating -->
+                <div class="col-lg-12">
+                    <div class="star-rating">
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio" id="star@(i)" name="Rating" value="@i" @(i == 5 ? "required" : "") />
+                            <label for="star@(i)" title="@i stars">&#9733;</label>
+                        }
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div class="col-lg-12">
+                    <div class="back-textarea">
+                        <textarea asp-for="Content" placeholder="Message" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Name -->
+                <div class="col-lg-6">
+                    <div class="back-input">
+                        <input asp-for="VisitorName" type="text" placeholder="Name" required />
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-lg-6">
+                    <div class="back-input">
+                        <input asp-for="VisitorEmail" type="email" placeholder="Email (optional)" />
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <button type="submit" class="back-btn">Submit Comment</button>
+                </div>
+            </div>
+        </form>
     </div>
-    <form>                                                    
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="back-textarea">
-                    <textarea placeholder="Message"></textarea>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="back-input">
-                    <input type="text" name="name" placeholder="Name">
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="back-input">
-                    <input type="email" name="email" placeholder="Email">                                  
-                </div>
-            </div>
-            
-            <div class="col-lg-12">
-                <div class="back-input">
-                    <input type="text" name="website" placeholder="Website">                                  
-                </div>
-            </div>
-
-            <div class="col-lg-12">
-                <div class="back-check-box">
-                    <input type="checkbox" id="box-1"> Save my name, email, and website in this browser for the next time I comment.
-                </div>
-                <button type="submit" class="back-btn">Submit Comment</button>
-            </div>
-        </div>                                                    
-    </form>
-</div>                                            
 </div>
+
+<style>
+    .star-rating {
+        display: inline-flex !important;
+        flex-direction: row-reverse;
+        gap: 4px;
+        margin-bottom: 15px;
+    }
+
+    .star-rating input {
+        display: none !important;
+    }
+
+    .star-rating label {
+        font-size: 28px;
+        color: #666;
+        cursor: pointer;
+        transition: color .15s;
+    }
+
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #f5b301;
+    }
+</style>

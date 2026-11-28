@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using BTKAkademiAi.WebUI.Dtos.CommentDtos;
+using System.Text;
 
 namespace BTKAkademiAi.WebUI.Controllers
 {
@@ -29,5 +30,65 @@ namespace BTKAkademiAi.WebUI.Controllers
                 return View(new List<ResultCommentDto>());
             }
         }
+
+        public async Task<IActionResult> ArticleCommentList()
+        {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.GetAsync("http://localhost:5035/api/Comment/CommentWithArticleAndAuthor");
+            if (response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                var comments = JsonConvert.DeserializeObject<List<ResultCommentDto>>(content);
+                return View(comments);
+            }
+            else
+            {
+                // Handle error response
+                return View(new List<ResultCommentDto>());
+            }
+        }
+
+        
+       [HttpPost]
+        public async Task<IActionResult> CreateComment(CreateCommentDto dto)
+        {
+            dto.CreatedAt = DateTime.Now;
+            dto.IsConfirmed = true;          // test için true, sonra false yaparsın
+            dto.CommentStatus = "Approved";  // test için
+
+            var client = _httpClientFactory.CreateClient();
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await client.PostAsync("http://localhost:5035/api/Comment", content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                return Content($"Status: {(int)response.StatusCode}\n{error}");
+            }
+
+            return RedirectToAction("BlogListByCategories", "Blog", new { id = dto.ArticleId });
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> PostVisitorComment(AddVisitorCommentDto dto)
+        {
+            // Giriş sistemi gelene kadar test için sabit kullanıcı
+            var client = _httpClientFactory.CreateClient();
+            var content = new StringContent(JsonConvert.SerializeObject(dto), Encoding.UTF8, "application/json");
+
+            var response = await client.PostAsync("http://localhost:5035/api/Comment/AddVisitorComment", content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                return Content($"Status: {(int)response.StatusCode}\n{error}");
+            }
+
+            return RedirectToAction("BlogListByCategories", "Blog", new { id = dto.ArticleId });
+        }
+
     }
 }

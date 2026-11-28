@@ -218,6 +218,12 @@ namespace BTKAkademiAi.Migrations
                     b.Property<bool>("IsConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("VisitorEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VisitorName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<float>("rating")
                         .HasColumnType("real");
 

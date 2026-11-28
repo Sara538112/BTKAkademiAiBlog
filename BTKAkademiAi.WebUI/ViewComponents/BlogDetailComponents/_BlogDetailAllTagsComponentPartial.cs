@@ -1,11 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
-namespace BTKAkademiAi.WebUI.ViewComponents.BlogDetailComponents
+using BTKAkademiAi.WebUI.Dtos.CategoryDtos;
+using Newtonsoft.Json;
+
+public class _BlogDetailAllTagsComponentPartial : ViewComponent
 {
-    public class _BlogDetailAllTagsComponentPartial : ViewComponent
+    private readonly IHttpClientFactory _httpClientFactory;
+
+    public _BlogDetailAllTagsComponentPartial(IHttpClientFactory httpClientFactory)
     {
-        public IViewComponentResult Invoke()
+        _httpClientFactory = httpClientFactory;
+    }
+
+    public async Task<IViewComponentResult> InvokeAsync()
+    {
+        var client = _httpClientFactory.CreateClient();
+
+        var responseMessage = await client.GetAsync(
+            "http://localhost:5035/api/Categories");
+
+        if (responseMessage.IsSuccessStatusCode)
         {
-            return View();
+            var jsonData = await responseMessage.Content.ReadAsStringAsync();
+
+            var values = JsonConvert.DeserializeObject<List<ResultCategoryDto>>(jsonData);
+
+            return View(values ?? new List<ResultCategoryDto>());
         }
+
+        return View(new List<ResultCategoryDto>());
     }
 }

@@ -1,20 +1,64 @@
+@model List<ResultCategoryDto>
+
 <div class="blog-tags">
     <div class="row align-items-center">
+
         <div class="col-md-8">
             <ul class="mata-tags">
                 <li class="tags">Tags:</li>
-                <li><a href="#">Travel</a></li>
-                <li><a href="#">Politics</a></li>
-                <li><a href="#">Fashion</a></li>
             </ul>
+
+            <div class="blog-tags-grid">
+                @foreach (var item in Model)
+                {
+                    <a class="blog-tag" asp-controller="Category" asp-action="Articles" asp-route-id="@item.categoryId">
+                        @item.categoryName
+                    </a>
+                }
+            </div>
         </div>
+
         <div class="col-md-4">
-            <ul class="social-links text-right"> 
-                <li class="shares">Share:</li>                                    
+            <ul class="social-links text-right">
+                <li class="shares">Share:</li>
                 <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
                 <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
                 <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
             </ul>
         </div>
+
     </div>
-</div> 
+</div>
+
+<style>
+    .blog-tags-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .blog-tag {
+        display: block;
+        padding: 8px 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #333;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all 0.25s ease;
+    }
+
+    .blog-tag:hover {
+        color: #fff;
+        background: #ff4b2b;
+        border-color: #ff4b2b;
+    }
+
+    html.back-dark .blog-tag { background: #1a1a1a; color: #fff; border-color: #333; }
+</style>

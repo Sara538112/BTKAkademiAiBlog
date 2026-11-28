@@ -1,11 +1,26 @@
+using BTKAkademiAi.WebUI.Dtos.ArticleDtos;
 using Microsoft.AspNetCore.Mvc;
-namespace BtKAkademiAi.WebUI.ViewComponents.BlogDetailComponents
-{
-    public class _BlogDetailRelatedPostsComponentPartial : ViewComponent
+using Newtonsoft.Json;
+public class _BlogDetailRelatedPostsComponentPartial : ViewComponent
+{ private readonly IHttpClientFactory _httpClientFactory;
+
+    public _BlogDetailRelatedPostsComponentPartial(IHttpClientFactory httpClientFactory)
     {
-        public IViewComponentResult Invoke()
+        _httpClientFactory = httpClientFactory;
+    }
+
+    public async Task<IViewComponentResult> InvokeAsync(int id)
+    {
+        var client = _httpClientFactory.CreateClient();
+        var response = await client.GetAsync($"http://localhost:5035/api/Blog/GetSomeLatestArticlesByCategory?categoryId={id}");
+
+        if (response.IsSuccessStatusCode)
         {
-            return View();
+            var json = await response.Content.ReadAsStringAsync();
+            var blog = JsonConvert.DeserializeObject<List<ResultArticleDto>>(json);
+            return View(blog);
         }
+
+        return View(new List<ResultArticleDto>());
     }
 }

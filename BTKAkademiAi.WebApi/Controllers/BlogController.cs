@@ -3,11 +3,8 @@ using BTKAkademiAi.WebApi.Data;
 using BTKAkademiAi.WebApi.Models;
 using BTKAkademiAi.WebApi.Dtos;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
-using Microsoft.AspNetCore.Identity;
 
 
 namespace BTKAkademiAi.WebApi.Controllers
@@ -141,6 +138,52 @@ namespace BTKAkademiAi.WebApi.Controllers
                                                 .Select(g => g.OrderByDescending(a => a.CreatedDate).First())
                                                 .ToListAsync();
             return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
+        [HttpGet("GetSomeLatestArticlesByCategory")]
+        public async Task<IActionResult> GetSomeLatestArticlesByCategory(int categoryId){
+            var values = await _context.Articles.Include(x => x.AppUser)
+                                                .Include(a => a.Category)
+                                                .Where(a => a.CategoryId == categoryId)                                                .OrderByDescending(b => b.CreatedDate)
+                                                .Take(3)
+                                                .ToListAsync();
+            return Ok(_mapper.Map<List<ResultArticleDto>>(values));
+        }
+
+        [HttpGet("GetPrevNext/{id}")]
+        public async Task<IActionResult> GetPrevNext(int id)
+        {
+            var current = await _context.Articles.FirstOrDefaultAsync(a => a.ArticleId == id);
+
+            if (current == null)
+                return NotFound();
+
+            var result = new PrevNextArticleDto();
+
+            // Önceki: tarihi daha eski olan, en yakın makale
+            var prev = await _context.Articles
+                .Include(a => a.AppUser)
+                .Include(a => a.Category)
+                .Where(a => a.CreatedDate < current.CreatedDate
+                        || (a.CreatedDate == current.CreatedDate && a.ArticleId < current.ArticleId))
+                .OrderByDescending(a => a.CreatedDate)
+                .ThenByDescending(a => a.ArticleId)
+                .FirstOrDefaultAsync();
+
+            // Sonraki: tarihi daha yeni olan, en yakın makale
+            var next = await _context.Articles
+                .Include(a => a.AppUser)
+                .Include(a => a.Category)
+                .Where(a => a.CreatedDate > current.CreatedDate
+                        || (a.CreatedDate == current.CreatedDate && a.ArticleId > current.ArticleId))
+                .OrderBy(a => a.CreatedDate)
+                .ThenBy(a => a.ArticleId)
+                .FirstOrDefaultAsync();
+
+            result.Prev = prev == null ? null : _mapper.Map<ResultArticleDto>(prev);
+            result.Next = next == null ? null : _mapper.Map<ResultArticleDto>(next);
+
+            return Ok(result);
         }
 
     }

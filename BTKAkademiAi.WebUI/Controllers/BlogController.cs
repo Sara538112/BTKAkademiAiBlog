@@ -31,8 +31,19 @@ namespace BTKAkademiAi.WebUI.Controllers
             return View();
         }
 
-        public async Task<IActionResult> BlogListByCategories()
+        public async Task<IActionResult> BlogListByCategories(int id)
         {
+           var client = _httpClientFactory.CreateClient();
+            var responseMassage = await client.GetAsync("http://localhost:5035/api/Blog");
+            if(responseMassage.IsSuccessStatusCode)
+            {
+                var jsonData = await responseMassage.Content.ReadAsStringAsync();
+                var values = JsonConvert.DeserializeObject<List<ResultArticleDto>>(jsonData);
+                //json -> data = deserialize 
+                //data -> json -> serialize
+                ViewBag.ArticleId = id;
+                return View(values);
+            }
             return View();
         }
     }

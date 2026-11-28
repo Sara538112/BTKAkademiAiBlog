@@ -3,12 +3,8 @@ using BTKAkademiAi.WebApi.Data;
 using BTKAkademiAi.WebApi.Models;
 using BTKAkademiAi.WebApi.Dtos;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http;
 using AutoMapper;
-using AutoMapper.QueryableExtensions;
-using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 using BTKAkademiAi.WebApi.Dtos.CommentDtos;
-using Microsoft.AspNetCore.Identity;
 
 
 namespace BTKAkademiAi.WebApi.Controllers
@@ -75,13 +71,36 @@ namespace BTKAkademiAi.WebApi.Controllers
         }
 
         [HttpGet("CommentWithArticleAndAuthor")]
-        public async Task<IActionResult> CommentWithArticleAndAuthor(){
-            var values = await _context.Comments.Include(a => a.Article).Include(y => y.AppUser)
-                .ToListAsync();
+        public async Task<IActionResult> CommentWithArticleAndAuthor(int? articleId)
+        {
+            var query = _context.Comments
+                .Include(c => c.Article)
+                .Include(c => c.AppUser)
+                .AsQueryable();
 
-            var dto = _mapper.Map<List<CommentWithArticleAndAuthorDto>>(values);
-            return Ok(dto);
+            if (articleId.HasValue)
+                query = query.Where(c => c.ArticleId == articleId.Value);
+
+            var values = await query.ToListAsync();
+            return Ok(_mapper.Map<List<CommentWithArticleAndAuthorDto>>(values));
+        }
+        
+
+        [HttpPost("AddVisitorComment")]
+        public IActionResult AddVisitorComment(AddVisitorCommentDto dto)
+        {
+            try
+            {
+                var comment = _mapper.Map<Comment>(dto);
+
+                _context.Comments.Add(comment);
+                _context.SaveChanges();
+                return Ok(new { comment.Id });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.InnerException?.Message ?? ex.Message);
+            }
         }
     }
-
 }
