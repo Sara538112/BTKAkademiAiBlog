@@ -1,44 +1,56 @@
 @model List<ResultCategoryDto>
 
-<div class="blog-tags">
-    <div class="row align-items-center">
+<div class="tags-share-wrap">
 
-        <div class="col-md-8">
-            <ul class="mata-tags">
-                <li class="tags">Tags:</li>
-            </ul>
+    <div class="tags-part">
+        <ul class="mata-tags">
+            <li class="tags">Tags:</li>
+        </ul>
 
-            <div class="blog-tags-grid">
-                @foreach (var item in Model)
-                {
-                    <a class="blog-tag" asp-controller="Category" asp-action="Articles" asp-route-id="@item.categoryId">
-                        @item.categoryName
-                    </a>
-                }
-            </div>
+        <div class="blog-tags-grid">
+            @foreach (var item in Model)
+            {
+                <a class="blog-tag" asp-controller="Category" asp-action="Articles" asp-route-id="@item.categoryId">
+                    @item.categoryName
+                </a>
+            }
         </div>
-
-        <div class="col-md-4">
-            <ul class="social-links text-right">
-                <li class="shares">Share:</li>
-                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-            </ul>
-        </div>
-
     </div>
+
+    <div class="share-part">
+        <ul class="social-links">
+            <li class="shares">Share:</li>
+            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        </ul>
+    </div>
+
 </div>
 
 <style>
-    .blog-tags-grid {
+    .tags-share-wrap {
+        display: block !important;
+        width: 100% !important;
+        float: none !important;
+    }
+
+    .tags-share-wrap .tags-part,
+    .tags-share-wrap .share-part {
+        display: block !important;
+        width: 100% !important;
+        float: none !important;
+        clear: both !important;
+    }
+
+    .tags-share-wrap .blog-tags-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
         margin-top: 10px;
     }
 
-    .blog-tag {
+    .tags-share-wrap .blog-tag {
         display: block;
         padding: 8px 14px;
         text-align: center;
@@ -51,14 +63,31 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        transition: all 0.25s ease;
+        transition: all .25s ease;
     }
 
-    .blog-tag:hover {
+    .tags-share-wrap .blog-tag:hover {
         color: #fff;
         background: #ff4b2b;
         border-color: #ff4b2b;
     }
 
-    html.back-dark .blog-tag { background: #1a1a1a; color: #fff; border-color: #333; }
+    html.back-dark .tags-share-wrap .blog-tag { background: #1a1a1a; color: #fff; border-color: #333; }
+
+    /* Share: tag'lerin altında, kendi satırında */
+    .tags-share-wrap .share-part { margin-top: 20px !important; }
+
+    .tags-share-wrap .share-part .social-links {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px;
+        float: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+    }
+
+    .tags-share-wrap .share-part .social-links li { margin: 0 !important; float: none !important; }
 </style>

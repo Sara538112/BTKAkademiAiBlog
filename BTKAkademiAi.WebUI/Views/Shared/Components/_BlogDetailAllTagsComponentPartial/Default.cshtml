@@ -1,15 +1,66 @@
-<div class="back-title back-small-title pt-50" style="padding-top: 30px;">
-    <h2>Tags</h2>
+@model List<ResultCategoryDto>
+
+
+<div class="blog-tags bt-wrap">
+
+    <div class="bt-tags">
+        <span class="bt-label">Tags</span>
+        <div class="bt-grid">
+            @foreach (var item in Model)
+            {
+                <a class="bt-tag" asp-controller="Category" asp-action="Articles" asp-route-id="@item.categoryId">
+                    @item.categoryName
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="bt-share">
+        <ul class="social-links">
+            <li class="shares">Share</li>
+            <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        </ul>
+    </div>
+
 </div>
-<div class="widget widget-tags">
-    <ul class="tags">
-        <li><a href="#">Education</a></li>
-        <li><a href="#">SEO Marketing</a></li>
-        <li><a href="#">Business</a></li>
-        <li><a href="#">Solutions</a></li>
-        <li><a href="#">UX</a></li>
-        <li><a href="#">Case Study</a></li>
-        <li><a href="#">Creative</a></li>
-        <li><a href="#">Insights</a></li>
-    </ul>
-</div>
+
+<style>
+    .bt-wrap { display: block !important; width: 100% !important; }
+
+    .bt-label { display: block; margin-bottom: 8px; }
+
+    .bt-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .bt-tag {
+        display: block;
+        padding: 8px 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #333;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all .25s ease;
+    }
+
+    .bt-tag:hover { color: #fff; background: #ff4b2b; border-color: #ff4b2b; }
+
+    html.back-dark .bt-tag { background: #1a1a1a; color: #fff; border-color: #333; }
+    html.back-dark .bt-tag:hover { background: #ff4b2b; border-color: #ff4b2b; }
+
+    /* Share: tag'lerin altında, sağa hizalı */
+    .bt-share { margin-top: 20px; }
+    .bt-share .social-links { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .bt-share .social-links li { margin: 0; }
+</style>

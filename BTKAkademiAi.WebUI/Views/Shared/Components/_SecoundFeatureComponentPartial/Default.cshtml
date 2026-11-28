@@ -153,11 +153,11 @@ var categories = ViewBag.CategoryCounts as List<ResultCategoryArticleCountDto> ?
                     @foreach(var item in randomArticles){
                         <li>
                         <div class="image-areas">
-                            <a href="#"><img src="@item.CoverImageUrl" alt="image"></a>
+                            <a href="/Blog/BlogListByCategories/@item.ArticleId"><img src="@item.CoverImageUrl" alt="image"></a>
                         </div>
                         <div class="back-btm-content">
                             <a href="#" class="back-cate back-tra">@item.CategoryName</a>
-                            <h3><a href="#">@item.Title</a></h3> 
+                            <h3><a href="/Blog/BlogListByCategories/@item.ArticleId">@item.Title</a></h3> 
                                     <h3><a href="#">@item.Content</a></h3>
                             <ul class="back-meta">
                                 <li class="back-author"><span><img src="@item.AppUserImageUrl" alt="image"></span><a href="#">by @item.AppUserName @item.AppUserSurname</a></li>
@@ -198,11 +198,11 @@ var categories = ViewBag.CategoryCounts as List<ResultCategoryArticleCountDto> ?
                     @foreach(var item in randomArticles){
                         <li>
                             <div class="image-areas">
-                                <a href="#"><img src="@item.CoverImageUrl" alt="image"></a>                                
+                                <a href="/Blog/BlogListByCategories/@item.ArticleId"><img src="@item.CoverImageUrl" alt="image"></a>                                
                             </div>
                             <div class="back-btm-content">
                                 <a href="#" class="back-cates">@item.CategoryName</a>
-                                <h3><a href="#">@item.Title</a></h3>                                        
+                                <h3><a href="/Blog/BlogListByCategories/@item.ArticleId">@item.Title</a></h3>                                        
                             </div> 
                         </li>
                     }

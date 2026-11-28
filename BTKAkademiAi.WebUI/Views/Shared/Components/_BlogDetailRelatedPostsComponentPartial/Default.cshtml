@@ -10,11 +10,11 @@
               <li class="item">
                 <div class="back-inner">
                     <div class="back-blog-image">
-                        <a href="blog-details.html"><img src="@item.CoverImageUrl" alt=""></a>
+                        <a href="/Blog/BlogListByCategories/@item.ArticleId"><img src="@item.CoverImageUrl" alt=""></a>
                     </div>
                     <div class="back-blog-content">
                         <em class="back-blog-date">@item.CreatedDate</em>
-                        <a href="blog-details.html"><h3>@item.Title</h3></a>    
+                        <a href="/Blog/BlogListByCategories/@item.ArticleId"><h3>@item.Title</h3></a>    
                         <ul>
                             <li class="back-author"> <span><img src="@item.AppUserImageUrl" alt="image"></span> <a href="#">@item.AppUserName @item.AppUserSurname</a> </li>
                         </ul>

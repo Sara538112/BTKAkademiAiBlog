@@ -49,7 +49,7 @@
                             <div class="card h-100 border-0 shadow-sm">
                                 @if (!string.IsNullOrWhiteSpace(a.CoverImageUrl))
                                 {
-                                    <a asp-controller="Article" asp-action="Detail" asp-route-id="@a.ArticleId">
+                                    <a href="/Blog/BlogListByCategories/@a.ArticleId">
                                         <img src="@a.CoverImageUrl" class="card-img-top" alt="@a.Title"
                                              style="height:210px; object-fit:cover;">
                                     </a>
@@ -57,7 +57,7 @@
                                 <div class="card-body d-flex flex-column">
                                     <span class="badge bg-primary align-self-start mb-2">@a.CategoryName</span>
                                     <h5 class="card-title">
-                                        <a asp-controller="Article" asp-action="Detail" asp-route-id="@a.ArticleId"
+                                        <a  href="/Blog/BlogListByCategories/@a.ArticleId"
                                            class="text-decoration-none">@a.Title</a>
                                     </h5>
                                     <p class="card-text text-muted small">@Excerpt(a.Content, 120)</p>

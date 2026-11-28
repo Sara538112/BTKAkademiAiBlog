@@ -48,7 +48,7 @@
                 <ul>
                     <li>
                         <div class="image-area">
-                            <a asp-controller="Article" asp-action="Detail" asp-route-id="@item.ArticleId">
+                            <a  href="/Blog/BlogListByCategories/@item.ArticleId">
                                 @if (!string.IsNullOrWhiteSpace(item.CoverImageUrl))
                                 {
                                     <img src="@item.CoverImageUrl" alt="@item.Title">
@@ -57,7 +57,7 @@
                             <div class="back-btm-content">
                                 <a asp-controller="Category" asp-action="Articles" asp-route-id="@item.CategoryId"
                                    class="back-cate back-poli">@item.CategoryName</a>
-                                <h3><a asp-controller="Article" asp-action="Detail" asp-route-id="@item.ArticleId">@item.Title</a></h3>
+                                <h3><a href="/Blog/BlogListByCategories/@item.ArticleId">@item.Title</a></h3>
                                 <ul>
                                     <li class="back-author">
                                         @if (!string.IsNullOrWhiteSpace(item.AppUserImageUrl))

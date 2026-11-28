@@ -9,11 +9,11 @@
             @foreach(var item in Model){
             <li>
                 <div class="image-areas">
-                    <a href="#"><img src="@item.CoverImageUrl" alt="image"></a>
+                    <a href="/Blog/BlogListByCategories/@item.ArticleId"><img src="@item.CoverImageUrl" alt="image"></a>
                     <a href="#" class="back-cate back-beauty">@item.CategoryName</a>                               
                 </div>
                 <div class="back-btm-content">                                
-                    <h3><a href="#">@item.Title</a></h3>
+                    <h3><a href="/Blog/BlogListByCategories/@item.ArticleId">@item.Title</a></h3>
                     <ul>
                         <li class="back-author">by <a href="#"> @item.AppUserName @item.AppUserSurname</a></li>
                         <li class="back-date"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>@item.CreatedDate.ToString("MMMM dd, yyyy")</li>
