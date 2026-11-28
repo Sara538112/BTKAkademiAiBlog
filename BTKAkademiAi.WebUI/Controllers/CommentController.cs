@@ -75,17 +75,13 @@ namespace BTKAkademiAi.WebUI.Controllers
         [HttpPost]
         public async Task<IActionResult> PostVisitorComment(AddVisitorCommentDto dto)
         {
-            // Giriş sistemi gelene kadar test için sabit kullanıcı
             var client = _httpClientFactory.CreateClient();
             var content = new StringContent(JsonConvert.SerializeObject(dto), Encoding.UTF8, "application/json");
 
             var response = await client.PostAsync("http://localhost:5035/api/Comment/AddVisitorComment", content);
 
             if (!response.IsSuccessStatusCode)
-            {
-                var error = await response.Content.ReadAsStringAsync();
-                return Content($"Status: {(int)response.StatusCode}\n{error}");
-            }
+                return Content($"Status: {(int)response.StatusCode}\n{await response.Content.ReadAsStringAsync()}");
 
             return RedirectToAction("BlogListByCategories", "Blog", new { id = dto.ArticleId });
         }

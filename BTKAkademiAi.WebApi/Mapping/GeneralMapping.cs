@@ -76,13 +76,15 @@ namespace BTKAkademiAi.WebApi.Mapping
 
             CreateMap<AddVisitorCommentDto, Comment>()
             .ForMember(d => d.Id, o => o.Ignore())
-            .ForMember(d => d.AppUserId, o => o.Ignore())   // ziyaretçi: hep NULL
+            .ForMember(d => d.AppUserId, o => o.Ignore())
             .ForMember(d => d.AppUser, o => o.Ignore())
             .ForMember(d => d.Article, o => o.Ignore())
             .ForMember(d => d.CreatedAt, o => o.MapFrom(_ => DateTime.Now))
-            .ForMember(d => d.IsConfirmed, o => o.MapFrom(_ => false))      // onay bekler
+            .ForMember(d => d.IsConfirmed, o => o.MapFrom(_ => false))
             .ForMember(d => d.CommentStatus, o => o.MapFrom(_ => "Pending"))
             .ForMember(d => d.rating, o => o.MapFrom(s => Math.Clamp(s.Rating, 1, 5)));
+
+            CreateMap<Comment, ResultVisitorCommentDto>();
         }
     }
 }

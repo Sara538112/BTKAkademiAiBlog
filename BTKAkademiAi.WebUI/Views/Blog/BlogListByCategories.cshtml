@@ -19,6 +19,7 @@
                             @await Component.InvokeAsync("_BlogDetailPostComponentPartial", new { id = articleId })
                             @await Component.InvokeAsync("_BlogDetailRelatedPostsComponentPartial", new { id = articleId })
                             @await Component.InvokeAsync("_BlogDetailAuthorCommentComponentPartial", new { id = articleId })
+                            @await Component.InvokeAsync("_BlogDetailVisitorCommentComponentPartial", new { id = articleId })
                             @await Component.InvokeAsync("_BlogDetailReplyComponentPartial", new { id = articleId })
                         </div>
                     </div>

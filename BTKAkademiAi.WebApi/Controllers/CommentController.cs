@@ -84,23 +84,28 @@ namespace BTKAkademiAi.WebApi.Controllers
             var values = await query.ToListAsync();
             return Ok(_mapper.Map<List<CommentWithArticleAndAuthorDto>>(values));
         }
-        
+
 
         [HttpPost("AddVisitorComment")]
         public IActionResult AddVisitorComment(AddVisitorCommentDto dto)
         {
-            try
-            {
-                var comment = _mapper.Map<Comment>(dto);
-
-                _context.Comments.Add(comment);
-                _context.SaveChanges();
-                return Ok(new { comment.Id });
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
+            var comment = _mapper.Map<Comment>(dto);
+            _context.Comments.Add(comment);
+            _context.SaveChanges();
+            return Ok(new { comment.Id });
         }
+
+        [HttpGet("VisitorComments/{articleId}")]
+        public async Task<IActionResult> VisitorComments(int articleId)
+        {
+            var values = await _context.Comments
+                .Where(c => c.ArticleId == articleId && c.AppUserId == null && c.IsConfirmed)
+                .OrderByDescending(c => c.CreatedAt)
+                .ToListAsync();
+
+            return Ok(_mapper.Map<List<ResultVisitorCommentDto>>(values));
+        }
+        
+
     }
 }

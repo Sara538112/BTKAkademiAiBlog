@@ -1,0 +1,59 @@
+@model List<ResultVisitorCommentDto>
+
+@if (Model != null && Model.Any())
+{
+    <div class="author-comment visitor-comments">
+        <div class="back-title back-small-title">
+            <h2>Visitor Comments</h2>
+        </div>
+        <ul>
+            @foreach (var item in Model)
+            {
+                var name = string.IsNullOrWhiteSpace(item.VisitorName) ? "Guest" : item.VisitorName;
+                <li>
+                    <div class="row">
+                        <div class="col-lg-1">
+                            <div class="image-comments">
+                                <div class="avatar-fallback">@name.Substring(0, 1).ToUpper()</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-11">
+                            <div class="dsc-comments">
+                                <h6>@name <small class="visitor-badge">Visitor</small></h6>
+                                <span class="reply"><span class="date">@item.CreatedAt</span></span>
+
+                                @if (item.Rating > 0)
+                                {
+                                    <div class="comment-stars" title="@item.Rating / 5">
+                                        @for (int s = 1; s <= 5; s++)
+                                        {
+                                            <span class="@(s <= item.Rating ? "on" : "")">&#9733;</span>
+                                        }
+                                    </div>
+                                }
+
+                                <p>@item.Content</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+<style>
+    .visitor-comments ul li, .visitor-comments ul li:nth-child(n) { margin-left: 0 !important; padding-left: 0 !important; }
+    .avatar-fallback { width: 55px; height: 55px; border-radius: 50%; background: #0b8bd1; color: #fff;
+        display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; }
+    .comment-stars { margin: 4px 0 8px; font-size: 18px; line-height: 1; }
+    .comment-stars span { color: #c4c4c4; }
+    .comment-stars span.on { color: #f5b301; }
+    .visitor-badge { margin-left: 6px; padding: 2px 8px; font-size: 11px; border-radius: 10px; background: #e5e7eb; color: #333; }
+    html.back-dark .visitor-badge { background: #2a2a2a; color: #ddd; }
+    .author-comment ul li,
+.author-comment ul li:nth-child(n) {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+</style>
