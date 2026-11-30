@@ -114,17 +114,11 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(values);
         }
 
-        [HttpGet("id")]
-        public async Task<ActionResult<Category>> GetSomeCategories()
+        [HttpGet("GetSomeCategories")]
+        public async Task<ActionResult<List<Category>>> GetSomeCategories()
         {
-            var category = await _context.Categories.Take(3).ToListAsync();
-
-            if (category == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(category);
+            var categories = await _context.Categories.Take(3).ToListAsync();
+            return Ok(categories);
         }
     }
 }

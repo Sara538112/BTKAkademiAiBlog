@@ -29,3 +29,30 @@
         </div>                         
     </div>
 </div>
+
+<style>
+
+    .back-trading-video .image-area {
+    position: relative;
+    width: 100%;
+}
+
+.back-trading-video .image-area > a:first-child {
+    display: block;
+}
+
+.back-trading-video .image-area > a:first-child img {
+    width: 100%;
+    height: 450px;       /* istediğiniz yüksekliğe göre değiştirin */
+    object-fit: cover;   /* görsel bozulmadan alanı doldurur */
+    border-radius: 6px;
+}
+
+/* Play butonunu görselin tam ortasına al */
+.back-trading-video .image-area .back-video {
+    position: absolute;
+    top: 225px;          /* yükseklik / 2 (450 / 2) */
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+</style>

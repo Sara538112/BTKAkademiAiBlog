@@ -1,0 +1,72 @@
+@using BTKAkademiAi.WebUI.Dtos.ResultTradingVideoDto
+@model List<ResultTradingVideoDto>
+
+@{
+    ViewData["Title"] = "Trading Videos";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<style>
+    .video-card { border: 0; border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; height: 100%; }
+    .video-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,.12) !important; }
+    .video-thumb { position: relative; display: block; }
+    .video-thumb img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .video-thumb .play-btn {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 60px; height: 60px; border-radius: 50%;
+        background: rgba(0,0,0,.65); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 18px; text-decoration: none; transition: background .25s ease;
+    }
+    .video-thumb .play-btn:hover { background: #0d6efd; color: #fff; }
+    .video-meta img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+</style>
+
+<section class="trading-video-page py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="text-primary fw-semibold">WATCH &amp; LEARN</span>
+            <h2 class="mt-2">Trading Videos</h2>
+            <p class="text-muted">Tüm videolarımıza buradan ulaşabilirsiniz.</p>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info text-center">Henüz video eklenmemiş.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card video-card shadow-sm">
+
+                            <div class="video-thumb">
+                                <img src="@item.ThumbnailImageUrl" alt="@item.Title" />
+                                <a href="@item.EmbedVideoUrl" class="play-btn popup-videos" aria-label="Videoyu oynat">
+                                    <i class="fa-solid fa-play"></i>
+                                </a>
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title mb-3">@item.Title</h5>
+
+                                <div class="video-meta d-flex align-items-center justify-content-between text-muted small">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="@item.AppUserImageUrl" alt="@item.AppUserName" />
+                                        <span>@item.AppUserName @item.AppUserSurname</span>
+                                    </div>
+                                    <span>@item.CreatedDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

@@ -1,0 +1,47 @@
+@model ResultContactDto?
+
+@if(Model != null)
+{
+    var location = !string.IsNullOrWhiteSpace(Model.MapLocation) ? Model.MapLocation : Model.Address;
+    var mapSrc = location.StartsWith("http" , StringComparison.OrdinalIgnoreCase) 
+        ? location
+        : $"https://maps.google.com/maps?q={Uri.EscapeDataString(location)}&output=embed";
+
+
+        <div class="card border-0 shadow-sm p-4 mt-4">
+        <h5 class="mb-3">Contact Information</h5>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <p class="mb-1 text-muted">Address</p>
+                <p class="fw-semibold">@Model.Address</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <p class="mb-1 text-muted">Phone</p>
+                <p class="fw-semibold mb-0">@Model.PhoneNumber1</p>
+                @if (!string.IsNullOrWhiteSpace(Model.PhoneNumber2))
+                {
+                    <p class="fw-semibold">@Model.PhoneNumber2</p>
+                }
+            </div>
+            <div class="col-md-3 mb-3">
+                <p class="mb-1 text-muted">Email</p>
+                <p class="fw-semibold mb-0">@Model.Email1</p>
+                @if (!string.IsNullOrWhiteSpace(Model.Email2))
+                {
+                    <p class="fw-semibold">@Model.Email2</p>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(location))
+        {
+            <div class="ratio ratio-16x9 mt-2">
+                <iframe src="@mapSrc"
+                        style="border:0; border-radius:8px;"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        }
+    </div>
+}

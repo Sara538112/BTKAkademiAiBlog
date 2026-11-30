@@ -5,5 +5,34 @@
 </div>
 
 <p>
-    @Model.Content
+    @Model.Content 
 </p>
+
+<style>
+
+    .blog-image {
+    position: relative;
+    width: 100% !important;
+    max-width: none !important;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.blog-image img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;      /* oran bozulmasın */
+    max-height: 520px;            /* çok uzun olmasın, istersen kaldır */
+    object-fit: cover;
+    border: 0 !important;
+}
+
+/* Fotoğrafın ortasındaki çizgi/overlay katmanını kapat */
+.blog-image::before,
+.blog-image::after {
+    content: none !important;
+    display: none !important;
+}
+</style>

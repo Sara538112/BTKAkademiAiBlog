@@ -138,6 +138,13 @@ var categories = ViewBag.CategoryCounts as List<ResultCategoryArticleCountDto> ?
     html.back-dark .back-category-area li a:hover span {
         color: #a5b4fc !important;
     }
+
+    /* div'in süs katmanını kapat (tıklamayı engelleyen ve grileştiren asıl katman) */
+.back-category-area li > div::before,
+.back-category-area li > div::after {
+    content: none !important;
+    display: none !important;
+}
 </style>
 
 

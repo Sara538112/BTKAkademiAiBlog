@@ -69,5 +69,15 @@ namespace BTKAkademiAi.WebApi.Controllers
             _context.SaveChanges();
             return Ok(contact);
         }
+
+        [HttpGet("GetLastContact")]
+        public async Task<IActionResult> GetLastContact()
+        {
+            var contact = await _context.Contacts.OrderByDescending(x => x.ContactId).FirstOrDefaultAsync();
+            if(contact == null) return NotFound();
+
+            return Ok(_mapper.Map<ResultContactDto>(contact));
+            
+        }
     }
 }
