@@ -45,10 +45,12 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(blog);
         }
         
-        [HttpDelete]
-        public IActionResult DeleteBlog(int id){
+       [HttpDelete]
+        public IActionResult DeleteBlog(int id)
+        {
             var blog = _context.Articles.Find(id);
-            if(blog == null){
+            if (blog == null)
+            {
                 return NotFound();
             }
             _context.Articles.Remove(blog);
@@ -70,13 +72,19 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(_mapper.Map<ResultArticleDto>(blog));
         }
 
-        [HttpPut]
-        public IActionResult UpdateBlog( UpdateArticleDto blogDto){
-            var blog = _mapper.Map<Article>(blogDto);
-            _context.Articles.Update(blog);
+       [HttpPut]
+        public IActionResult UpdateBlog(UpdateArticleDto blogDto)
+        {
+            var blog = _context.Articles.Find(blogDto.ArticleId);
+            if (blog == null)
+                return NotFound("Makale bulunamadı");
+
+            _mapper.Map(blogDto, blog);   // mevcut kaydın üzerine yazar, AppUserId'ye dokunmaz
+
             _context.SaveChanges();
-            return Ok(blog);
+            return Ok(new { blog.ArticleId, blog.AppUserId });
         }
+
         [HttpGet("GetRandomArticles")]
         public async Task<IActionResult> GetRandomArticles(){
             var values = await _context.Articles.Include(a => a.AppUser)

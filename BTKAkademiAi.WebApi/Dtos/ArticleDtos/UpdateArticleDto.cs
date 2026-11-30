@@ -9,5 +9,8 @@ namespace BTKAkademiAi.WebApi.Dtos
         public string Content { get; set; } = string.Empty;
         public DateTime CreatedDate { get; set; }
         public int CategoryId { get; set; }
+
+        public bool IsSlider { get; set; }
+
     }
 }

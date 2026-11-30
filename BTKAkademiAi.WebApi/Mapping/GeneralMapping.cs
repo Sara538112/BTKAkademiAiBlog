@@ -26,6 +26,17 @@ namespace BTKAkademiAi.WebApi.Mapping
                 .ForMember(dest => dest.AppUserImageUrl,
                     opt => opt.MapFrom(src => src.AppUser.ImageUrl));
 
+            CreateMap<Article, CreateArticleDto>().ReverseMap();
+            CreateMap<Article, UpdateArticleDto>().ReverseMap();
+            CreateMap<Article, UpdateArticleDto>();
+            CreateMap<UpdateArticleDto, Article>()
+                .ForMember(dest => dest.AppUserId, opt => opt.Ignore())
+                .ForMember(dest => dest.AppUser, opt => opt.Ignore())
+                .ForMember(dest => dest.Category, opt => opt.Ignore())
+                .ForMember(dest => dest.Comments, opt => opt.Ignore())
+                .ForMember(dest => dest.CreatedDate, opt => opt.Ignore());
+            CreateMap<Article, GetArticleDto>().ReverseMap();          
+
             CreateMap<TradingVideo, ResultTradingVideoDto>()
                 .ForMember(dest => dest.CategoryName,
                     opt => opt.MapFrom(src =>
@@ -40,6 +51,8 @@ namespace BTKAkademiAi.WebApi.Mapping
                     opt => opt.MapFrom(src =>
                         src.AppUser != null ? src.AppUser.ImageUrl : ""));
 
+  
+
             CreateMap<Comment, CommentWithArticleAndAuthorDto>()
             .ForMember(dest => dest.Id , opt => opt.MapFrom(src=> src.Id))
             .ForMember(dest => dest.ArticleId , opt => opt.MapFrom(src=> src.Article.ArticleId))
@@ -48,9 +61,7 @@ namespace BTKAkademiAi.WebApi.Mapping
             .ForMember(dest => dest.AppUserImageUrl , opt => opt.MapFrom(src=> src.AppUser.ImageUrl))
             .ForMember(dest => dest.rating, opt => opt.MapFrom(src => src.rating));
 
-            CreateMap<Article, CreateArticleDto>().ReverseMap();
-            CreateMap<Article, UpdateArticleDto>().ReverseMap();
-            CreateMap<Article, GetArticleDto>().ReverseMap();
+
 
             CreateMap<Comment, ResultCommentDto>().ReverseMap();
             CreateMap<Comment, CreateCommentDto>().ReverseMap();

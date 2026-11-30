@@ -100,51 +100,6 @@ namespace BTKAkademiAi.WebUI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateArticle(int id)
-        {
-            var client = _httpClientFactory.CreateClient();
-            var response = await client.GetAsync("http://localhost:5035/api/Blog");
-            if (response.IsSuccessStatusCode)
-            {
-                var content = await response.Content.ReadAsStringAsync();
-                var articles = JsonConvert.DeserializeObject<List<UpdateArticleDto>>(content);
-                var article = articles?.Find(x => x.ArticleId == id);
-                if (article != null)
-                {
-                    return View(article);
-                }
-            }
-            return RedirectToAction("ArticleList");
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> UpdateArticle(UpdateArticleDto updateArticleDto)
-        {
-            var client = _httpClientFactory.CreateClient();
-            var jsonData = JsonConvert.SerializeObject(updateArticleDto);
-            StringContent stringContent = new StringContent(jsonData, System.Text.Encoding.UTF8, "application/json");
-            var response = await client.PutAsync($"http://localhost:5035/api/Blog?id={updateArticleDto.ArticleId}", stringContent);
-            if (response.IsSuccessStatusCode)
-            {
-                return RedirectToAction("ArticleList");
-            }
-            return View(updateArticleDto);
-        }
-
-        [HttpGet("Article/DeleteArticle/{id}")]
-        public async Task<IActionResult> DeleteArticle(int id)
-        {
-            var client = _httpClientFactory.CreateClient();
-            var response = await client.DeleteAsync($"http://localhost:5035/api/Blog?id={id}");
-            if (!response.IsSuccessStatusCode)
-            {
-                TempData["Error"] = "Makale silinemedi. Bağlı videolar olabilir.";
-            }
-
-            return RedirectToAction("ArticleList");
-
-        }
-        [HttpGet]
         public IActionResult GenerateArticle(){
             return View();
         }
@@ -173,6 +128,52 @@ namespace BTKAkademiAi.WebUI.Controllers
                 ViewBag.Error = ex.Message;
                 return View();
             }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateArticle(int id)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.GetAsync($"http://localhost:5035/api/Blog/{id}");
+            if (!response.IsSuccessStatusCode)
+                return RedirectToAction("ArticleList");
+
+            var content = await response.Content.ReadAsStringAsync();
+            var article = JsonConvert.DeserializeObject<UpdateArticleDto>(content);
+            return View(article);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateArticle(UpdateArticleDto updateArticleDto)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var jsonData = JsonConvert.SerializeObject(updateArticleDto);
+            var stringContent = new StringContent(jsonData, System.Text.Encoding.UTF8, "application/json");
+
+            var response = await client.PutAsync("http://localhost:5035/api/Blog", stringContent);
+            var body = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"PUT -> {(int)response.StatusCode} {body}");   // test bitince sil
+
+            if (response.IsSuccessStatusCode)
+                return RedirectToAction("ArticleList");
+
+            ModelState.AddModelError("", "Güncelleme başarısız: " + body);
+            return View(updateArticleDto);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteArticle(int id)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var response = await client.DeleteAsync($"http://localhost:5035/api/Blog/{id}");
+            Console.WriteLine($"DELETE {id} -> {(int)response.StatusCode}");   // test bitince sil
+
+            if (!response.IsSuccessStatusCode)
+                TempData["Error"] = "Makale silinemedi.";
+
+            return RedirectToAction("ArticleList");
         }
 
 

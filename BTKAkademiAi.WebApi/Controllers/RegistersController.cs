@@ -19,7 +19,7 @@ namespace BTKAkademi.WebApi.Controllers{
         public async Task<IActionResult> GetUsers()
         {
             var users = await _userManager.Users
-                .Select(u => new UserRegisterDto{ UserName = u.UserName,Name = u.Name, Surname = u.Surname })
+                .Select(u => new UserRegisterDto{ Id = u.Id, UserName = u.UserName,Name = u.Name, Surname = u.Surname })
                 .ToListAsync();
             return Ok(users);
         }
