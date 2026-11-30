@@ -5,8 +5,9 @@ using BTKAkademiAi.WebApi.Mapping;
 using BTKAkademiAi.WebApi.Dtos.RegisterDtos;
 using Microsoft.AspNetCore.Identity;
 using BTKAkademiAi.WebApi.Models;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
-    
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -33,6 +34,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
