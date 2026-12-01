@@ -1,4 +1,3 @@
-
 @model List<ResultTradingVideoDto>
 
 @{
@@ -6,88 +5,111 @@
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
 
+<style>
+    .tv-page { padding: 8px 4px; }
+    .tv-title { font-size: 1.75rem; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
+    .tv-subtitle { color: #64748b; margin-bottom: 20px; }
+    .tv-card { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 4px 24px rgba(15,23,42,.06); }
+    .tv-card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tv-card-head h5 { font-weight: 700; color: #1e293b; margin: 0; }
+    .tv-card-head small { color: #64748b; }
+    .tv-search { position: relative; min-width: 280px; }
+    .tv-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+    .tv-search input { width: 100%; padding: 11px 14px 11px 40px; border: 1px solid #e2e8f0; border-radius: 12px; outline: none; }
+    .tv-search input:focus, .tv-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    .tv-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .tv-table th { background: #f8fafc; color: #64748b; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 16px; }
+    .tv-table th:first-child { border-radius: 12px 0 0 12px; }
+    .tv-table th:last-child { border-radius: 0 12px 12px 0; }
+    .tv-table td { padding: 16px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: middle; }
+    .tv-table tbody tr:hover { background: #fafbff; }
+    .tv-thumb { width: 72px; height: 44px; object-fit: cover; border-radius: 8px; background: #e2e8f0; }
+    .tv-badge { background: #eff6ff; color: #2563eb; padding: 4px 12px; border-radius: 20px; font-size: .8rem; font-weight: 600; }
+    .tv-btn-yt { border: 1px solid #fecaca; color: #dc2626; background: #fff; border-radius: 10px; padding: 6px 14px; font-size: .85rem; text-decoration: none; }
+    .tv-btn-yt:hover { background: #fef2f2; color: #dc2626; }
+    .tv-icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; text-decoration: none; }
+    .tv-icon.edit { color: #d97706; background: #fffbeb; }
+    .tv-icon.del { color: #dc2626; background: #fef2f2; }
+    .tv-footer { display: flex; justify-content: space-between; color: #94a3b8; font-size: .85rem; margin-top: 18px; }
+    .tv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .tv-form-grid .full { grid-column: 1 / -1; }
+    .tv-label { font-size: .85rem; font-weight: 600; color: #334155; margin-bottom: 6px; display: block; }
+    .tv-input { width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; outline: none; background: #fff; }
+    .tv-preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; background: #f1f5f9; display: none; }
+    .tv-actions { display: flex; gap: 12px; margin-top: 28px; }
+    .tv-btn { border: 0; border-radius: 12px; padding: 12px 28px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .tv-btn.primary { background: #2563eb; color: #fff; }
+    .tv-btn.warning { background: #f59e0b; color: #fff; }
+    .tv-btn.ghost { background: #f1f5f9; color: #475569; }
+    @@media (max-width: 768px) { .tv-form-grid { grid-template-columns: 1fr; } }
+</style>
+
+
 <main class="page-content">
+    <div class="tv-page">
 
-    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-        <div class="breadcrumb-title pe-3">Trading Video</div>
-        <div class="ps-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                        Trading Video List
-                    </li>
-                </ol>
-            </nav>
-        </div>
-    </div>
+        <h1 class="tv-title">Trading Videos</h1>
+        <p class="tv-subtitle">Manage trading videos published on the website.</p>
 
-    <div class="card">
-        <div class="card-body">
+        <div class="tv-card">
 
-            <div class="d-flex align-items-center">
-                <h5 class="mb-0">Trading Video List Operations</h5>
+            <div class="tv-card-head">
+                <div>
+                    <h5>All Trading Videos</h5>
+                    <small>View, edit and manage your videos.</small>
+                </div>
 
-                <div class="ms-auto">
-                    <a href="/Admin/TradingVideo/CreateTradingVideo"
-                       class="btn btn-primary px-4">
-                        <i class="bi bi-plus-circle me-2"></i>
-                        Add New Trading Video
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <div class="tv-search">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="tvSearch" placeholder="Search videos..." />
+                    </div>
+                    <a href="/Admin/TradingVideo/CreateTradingVideo" class="tv-btn primary">
+                        <i class="bi bi-plus-circle me-2"></i>Add New Video
                     </a>
                 </div>
             </div>
 
-            <div class="table-responsive mt-3">
-                <table class="table align-middle">
-                    <thead class="table-secondary">
+            <div class="table-responsive">
+                <table class="tv-table" id="tvTable">
+                    <thead>
                         <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Created Date</th>
-                            <th>Watch on YouTube</th>
-                            <th>Operations</th>
+                            <th>ID</th>
+                            <th>Video</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Date</th>
+                            <th>YouTube</th>
+                            <th class="text-end">Operations</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         @foreach (var item in Model)
                         {
                             <tr>
-                                <td>@item.TradingVideoId</td>
-
-                                <td>@item.Title</td>
-
-                                <td>@item.CreatedDate.ToString("dd-MM-yyyy")</td>
-
+                                <td>#@item.TradingVideoId</td>
                                 <td>
-                                    <a href="@item.EmbedVideoUrl"
-                                       target="_blank"
-                                       rel="noopener noreferrer"
-                                       class="btn btn-sm btn-outline-danger">
-                                        <i class="bi bi-youtube me-1"></i>
-                                        Watch Video
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@item.ThumbnailImageUrl" class="tv-thumb" alt="" />
+                                        <span class="fw-semibold">@item.Title</span>
+                                    </div>
+                                </td>
+                                <td><span class="tv-badge">@item.CategoryName</span></td>
+                                <td>@item.AppUserName @item.AppUserSurname</td>
+                                <td>@item.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>
+                                    <a href="@item.EmbedVideoUrl" target="_blank" rel="noopener noreferrer" class="tv-btn-yt">
+                                        <i class="bi bi-youtube me-1"></i>Watch
                                     </a>
                                 </td>
-
-                                <td>
-                                    <div class="table-actions d-flex align-items-center gap-3 fs-6">
-
-                                        <a href="/Admin/TradingVideo/UpdateTradingVideo/@item.TradingVideoId"
-                                           class="text-warning"
-                                           title="Edit">
-                                            <i class="bi bi-pencil-fill"></i>
-                                        </a>
-
-                                        <a href="/Admin/TradingVideo/DeleteTradingVideo/@item.TradingVideoId"
-                                           class="text-danger"
-                                           title="Delete"
-                                           onclick="return confirm('Are you sure you want to delete this video?')">
-                                            <i class="bi bi-trash-fill"></i>
-                                        </a>
-
-                                    </div>
+                                <td class="text-end">
+                                    <a href="/Admin/TradingVideo/UpdateTradingVideo/@item.TradingVideoId" class="tv-icon edit" title="Edit">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a href="/Admin/TradingVideo/DeleteTradingVideo/@item.TradingVideoId" class="tv-icon del ms-1" title="Delete"
+                                       onclick="return confirm('Are you sure you want to delete this video?')">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
                                 </td>
                             </tr>
                         }
@@ -95,7 +117,19 @@
                 </table>
             </div>
 
+            <div class="tv-footer">
+                <span>Showing @Model.Count videos</span>
+                <span>Trading Video Management</span>
+            </div>
         </div>
     </div>
-
 </main>
+
+<script>
+    document.getElementById('tvSearch').addEventListener('input', function () {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('#tvTable tbody tr').forEach(function (row) {
+            row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+</script>

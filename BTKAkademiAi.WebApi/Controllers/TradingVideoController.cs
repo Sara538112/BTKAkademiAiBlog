@@ -68,27 +68,28 @@ namespace BTKAkademiAi.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<TradingVideo>> CreateTradingVideo(TradingVideo tradingVideo)
+        public async Task<IActionResult> CreateTradingVideo(CreateTradingVideoDto createTradingVideoDto)
         {
-            _context.TradingVideos.Add(tradingVideo);
+            var value = _mapper.Map<TradingVideo>(createTradingVideoDto);
+            _context.TradingVideos.Add(value);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetTradingVideo), new { id = tradingVideo.TradingVideoId }, tradingVideo);
+            return Ok("Trading video created successfully");
         }
 
         [HttpPut]
-        public async Task <ActionResult<TradingVideo>> UpdateTradingVideo(int id, TradingVideo tradingVideo)
+        public async Task<IActionResult> UpdateTradingVideo(int id, UpdateTradingVideoDto updateTradingVideoDto)
         {
             var value = await _context.TradingVideos.FindAsync(id);
             if (value == null)
             {
                 return NotFound();
             }
-            tradingVideo.TradingVideoId = id;
-            _context.Entry(value).CurrentValues.SetValues(tradingVideo);
-            await _context.SaveChangesAsync();
-            return value;
 
+            _mapper.Map(updateTradingVideoDto, value);
+            await _context.SaveChangesAsync();
+
+            return Ok("Trading video updated successfully");
         }
 
         [HttpDelete]

@@ -37,6 +37,9 @@ namespace BTKAkademiAi.WebApi.Mapping
                 .ForMember(dest => dest.CreatedDate, opt => opt.Ignore());
             CreateMap<Article, GetArticleDto>().ReverseMap();          
 
+            CreateMap<CreateTradingVideoDto, TradingVideo>();
+            CreateMap<UpdateTradingVideoDto, TradingVideo>();
+
             CreateMap<TradingVideo, ResultTradingVideoDto>()
                 .ForMember(dest => dest.CategoryName,
                     opt => opt.MapFrom(src =>
