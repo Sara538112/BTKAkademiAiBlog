@@ -45,16 +45,15 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(blog);
         }
         
-       [HttpDelete]
-        public IActionResult DeleteBlog(int id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteBlog(int id)
         {
-            var blog = _context.Articles.Find(id);
+            var blog = await _context.Articles.FindAsync(id);
             if (blog == null)
-            {
                 return NotFound();
-            }
+
             _context.Articles.Remove(blog);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return NoContent();
         }
 

@@ -50,5 +50,5 @@ namespace BTKAkademiAi.WebUI.Controllers
         }
 
 
-    }
+    } 
 }

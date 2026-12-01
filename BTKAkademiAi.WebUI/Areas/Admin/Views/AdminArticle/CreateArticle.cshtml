@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Create Article";
-    Layout = "~/Views/AdminLayout/Index.cshtml";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
     var categories = (List<SelectListItem>)ViewBag.values;
     var authors = (List<SelectListItem>)ViewBag.Authors;
@@ -509,7 +509,7 @@
                 Create Article
             </button>
 
-            <a href="/Article/ArticleList" class="btn-cancel">
+            <a href="/Admin/AdminArticle/ArticleList" class="btn-cancel">
                 Cancel
             </a>
 

@@ -8,8 +8,9 @@ using BTKAkademiAi.WebUI.Services;
 using Newtonsoft.Json;
 
 
-namespace BTKAkademiAi.WebUI.Controllers
+namespace BTKAkademiAi.WebUI.Areas.Admin.Controllers
 {
+    [Area("Admin")]
     public class AdminArticleController : Controller{
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IConfiguration _configuration;

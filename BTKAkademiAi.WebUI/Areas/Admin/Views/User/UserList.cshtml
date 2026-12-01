@@ -4,7 +4,7 @@
 
 @{
     ViewData["Title"] = "User Management";
-    Layout = "~/Views/AdminLayout/Index.cshtml";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
 <style>
@@ -319,11 +319,7 @@
 
                                 <td>
                                     <div class="User-actions">
-                                        <a href="/Admin/User/UserDetails/@item.Id"
-                                           class="user-action-btn action-view"
-                                           title="User Details">
-                                            <i class="bi bi-eye-fill"></i>
-                                        </a>
+                                       
 
                                         <a href="/Admin/User/UpdateUser/@item.Id"
                                            class="user-action-btn action-edit"

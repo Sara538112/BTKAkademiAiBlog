@@ -3,7 +3,7 @@
 
 @{
     ViewData["Title"] = "Article Management";
-    Layout = "~/Views/AdminLayout/Index.cshtml";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 
 <style>
@@ -348,7 +348,7 @@
                            placeholder="Search articles..." />
                 </div>
 
-                <a href="/AdminArticle/CreateArticle"
+                <a href="/Admin/AdminArticle/CreateArticle"
                    class="add-article-btn">
 
                     <i class="bi bi-plus-lg"></i>
@@ -425,7 +425,7 @@
                             <td>
                                 <div class="article-actions">
 
-                                    <a href="/AdminArticle/UpdateArticle/@item.ArticleId"
+                                    <a href="/Admin/AdminArticle/UpdateArticle/@item.ArticleId"
                                        class="action-btn action-edit"
                                        title="Edit Article">
                                         <i class="bi bi-pencil-fill"></i>

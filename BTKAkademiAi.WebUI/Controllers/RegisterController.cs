@@ -30,7 +30,7 @@ namespace BTKAkademiAi.WebUI.Controllers
             {
                 return RedirectToAction("UserRegister" , "Login");
             }
-            else
+            else 
             {
                 return View();
             }
