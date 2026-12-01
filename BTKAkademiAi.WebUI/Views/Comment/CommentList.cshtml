@@ -2,6 +2,9 @@
 @model List<ResultCommentDto>
 
 @{
+    string Short(string? s, int max = 80) =>
+        string.IsNullOrEmpty(s) ? "" : (s.Length <= max ? s : s.Substring(0, max).TrimEnd() + "...");
+        
     ViewData["Title"] = "Comment Management";
     Layout = "~/Views/AdminLayout/Index.cshtml";
 }
@@ -220,6 +223,52 @@
         color: #98a2b3 !important;
     }
 
+    .status-select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 135px;
+    padding: 7px 34px 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: .2s;
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 10px;
+}
+
+    .status-select:focus {
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, .12);
+    }
+
+    .status-Beklemede {
+        background-color: #fff6e5;
+        color: #b7791f;
+        border-color: #f6e3b8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b7791f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .status-Onaylandi {
+        background-color: #e8f8ef;
+        color: #1a8f4c;
+        border-color: #bfe8d0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231a8f4c' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .status-Reddedildi {
+        background-color: #fff0f0;
+        color: #d64545;
+        border-color: #f5c9c9;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d64545' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .status-select option {
+        background: #fff;
+        color: #344054;
+    }
     @@media(max-width: 768px) {
         .comment-card {
             padding: 15px;
@@ -310,9 +359,7 @@
                             </td>
 
                             <td>
-                                <div class="comment-content">
-                                    @item.Content
-                                </div>
+                                <div class="comment-content" title="@item.Content">@Short(item.Content)</div>
                             </td>
 
                             <td>
@@ -336,11 +383,18 @@
                                 </span>
                             </td>
 
+                                                        @{
+                                var st = item.CommentStatus == "Approved" ? "Onaylandi" : item.CommentStatus;
+                            }
                             <td>
-                                <span class="status-badge">
-                                    <i class="bi bi-circle-fill"></i>
-                                    @item.CommentStatus
-                                </span>
+                                <form method="post" asp-controller="Comment" asp-action="ChangeStatus">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <select name="status" class="status-select status-@st" onchange="this.form.submit()">
+                                        <option value="Beklemede" selected="@(st == "Beklemede")">Beklemede</option>
+                                        <option value="Onaylandi" selected="@(st == "Onaylandi")">Onaylandı</option>
+                                        <option value="Reddedildi" selected="@(st == "Reddedildi")">Reddedildi</option>
+                                    </select>
+                                </form>
                             </td>
 
                         </tr>

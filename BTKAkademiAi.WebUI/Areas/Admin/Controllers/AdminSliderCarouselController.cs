@@ -91,7 +91,7 @@ namespace BTKAkademiAi.WebUI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> DeleteContact(int id)
+        public async Task<IActionResult> DeleteSliderCarousel(int id)
         {
             var client = _httpClientFactory.CreateClient();
             var response = await client.DeleteAsync($"http://localhost:5035/api/SliderCarousel?id={id}");

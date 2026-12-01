@@ -71,6 +71,20 @@ namespace BTKAkademiAi.WebUI.Controllers
             return RedirectToAction("BlogListByCategories", "Blog", new { id = dto.ArticleId });
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangeStatus(int id, string status)
+        {
+            var client = _httpClientFactory.CreateClient();
+            var json = JsonConvert.SerializeObject(new { id, status });
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await client.PutAsync("http://localhost:5035/api/Comment/ChangeStatus", content);
+            if (!response.IsSuccessStatusCode)
+                TempData["Error"] = "Durum güncellenemedi.";
+
+            return RedirectToAction("CommentList");   // bu view'u hangi aksiyon gösteriyorsa onu yaz
+        }
 
         [HttpPost]
         public async Task<IActionResult> PostVisitorComment(AddVisitorCommentDto dto)

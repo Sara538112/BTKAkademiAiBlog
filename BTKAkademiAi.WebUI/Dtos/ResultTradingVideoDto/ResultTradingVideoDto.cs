@@ -7,9 +7,10 @@ namespace BTKAkademiAi.WebUI.Dtos.ResultTradingVideoDto{
         public string EmbedVideoUrl {get; set;}=string.Empty;
 
         public string AppUserImageUrl {get; set;}=string.Empty;
-        public string AppUserName {get; set;}=string.Empty;
-        public string AppUserSurname {get; set;}=string.Empty;
-
+        
+        public string? AppUserId { get; set; }
+        public string? AppUserName { get; set; }     
+        public string? AppUserSurname { get; set; } 
         public string CategoryName {get; set;}=string.Empty;
     }
 } 

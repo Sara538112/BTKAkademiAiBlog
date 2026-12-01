@@ -62,6 +62,20 @@ namespace BTKAkademiAi.WebApi.Controllers
             return Ok(_mapper.Map<GetCommentByIdDto>(comment));
         }
 
+        [HttpPut("ChangeStatus")]
+        public IActionResult ChangeStatus(ChangeCommentStatusDto dto)
+        {
+            var comment = _context.Comments.Find(dto.Id);
+            if (comment == null)
+                return NotFound();
+
+            comment.CommentStatus = dto.Status;
+            comment.IsConfirmed = dto.Status == "Onaylandi";
+
+            _context.SaveChanges();
+            return NoContent();
+        }
+
         [HttpPut]
         public IActionResult UpdateComment( UpdateCommentDto commentDto){
             var comment = _mapper.Map<Comment>(commentDto);
@@ -108,4 +122,9 @@ namespace BTKAkademiAi.WebApi.Controllers
         
 
     }
+        public class ChangeCommentStatusDto
+        {
+            public int Id { get; set; }
+            public string Status { get; set; } = string.Empty;
+        }
 }

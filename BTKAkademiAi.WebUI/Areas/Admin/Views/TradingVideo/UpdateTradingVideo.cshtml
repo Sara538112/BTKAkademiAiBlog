@@ -1,0 +1,100 @@
+
+@model UpdateTradingVideoDto
+
+@{
+    ViewData["Title"] = "Update Trading Video";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<main class="page-content">
+
+    <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+        <div class="breadcrumb-title pe-3">Trading Video</div>
+        <div class="ps-3">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0 p-0">
+                    <li class="breadcrumb-item">
+                        <a href="javascript:;">
+                            <i class="bx bx-home-alt"></i>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active">
+                        Update Trading Video
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="mb-4">Update Trading Video</h5>
+
+            <form method="post"
+                  asp-area="Admin"
+                  asp-controller="TradingVideo"
+                  asp-action="UpdateTradingVideo">
+
+                <input type="hidden" asp-for="TradingVideoId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Video Title</label>
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Enter video title"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Thumbnail Image URL</label>
+                    <input asp-for="ThumbnailImageUrl"
+                           class="form-control"
+                           placeholder="Enter thumbnail image URL"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">YouTube Embed URL</label>
+                    <input asp-for="EmbedVideoUrl"
+                           class="form-control"
+                           placeholder="Enter YouTube embed URL"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.Categories"
+                            class="form-select"
+                            required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Author / User</label>
+                    <select asp-for="AppUserId"
+                            asp-items="ViewBag.Users"
+                            class="form-select"
+                            required>
+                        <option value="">Select User</option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-warning px-4">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Update Video
+                    </button>
+
+                    <a href="/Admin/TradingVideo/TradingVideoList"
+                       class="btn btn-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</main>
